@@ -1,4 +1,6 @@
 {
+  "character": "Character/Enemy/Rat",
+  "deck": "Deck/Rat.json",
   "cardsToKeepWhenFeeding": 1,
   "spendSpark": true,
   "targetPriority": "FirstSlot"

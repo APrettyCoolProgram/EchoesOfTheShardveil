@@ -18,6 +18,9 @@ AGENTS.override.md
 */AppData/Export/*
 */AppData/Database/*
 
+#### Player saves (decks and other player data) live beside the running game, never in the repository.
+PlayerData/
+
 #### =======================================================
 #### Operating Systems
 #### =======================================================

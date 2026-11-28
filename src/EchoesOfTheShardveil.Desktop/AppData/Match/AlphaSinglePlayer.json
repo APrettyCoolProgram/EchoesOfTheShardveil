@@ -1,6 +1,5 @@
 {
   "format": "Rule/AlphaFormat.json",
-  "opponentProfile": "Opponent/Alpha.json",
   "tutorial": "Tutorial/Alpha.json",
   "player": {
     "deck": "Deck/AlphaPlayer.json",
@@ -9,9 +8,7 @@
     "playmat": "embedded:Board-Hero-Knight-Playmat.jpg"
   },
   "opponent": {
-    "deck": "Deck/AlphaOpponent.json",
-    "character": "Character/Villain/LichKing/LichKing.json",
-    "portrait": "embedded:Board-Opponent-Lich-King.png",
-    "playmat": "embedded:Board-Opponent-Lich-King-Playmat.jpg"
+    "profile": "Opponent/Rat.opponent",
+    "playmat": "embedded:Board-Opponent-Rat-Playmat.jpg"
   }
 }

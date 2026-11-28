@@ -8,11 +8,10 @@ namespace EchoesOfTheShardveil.Desktop;
 /// <summary>References the content used for a single-player matchup.</summary>
 /// <param name="Format">The AppData path of the format file.</param>
 /// <param name="Player">The player side's content.</param>
-/// <param name="Opponent">The opponent side's content.</param>
+/// <param name="Opponent">The opponent's <c>.opponent</c> file and the playmat for this match.</param>
 /// <param name="Tutorial">The AppData path of the walkthrough, or null to skip it.</param>
-/// <param name="OpponentProfile">The optional AppData path for the computer opponent preferences.</param>
-internal sealed record MatchSetup(string Format, MatchSide Player, MatchSide Opponent,
-    string? Tutorial = "Tutorial/Alpha.json", string? OpponentProfile = null)
+internal sealed record MatchSetup(string Format, MatchSide Player, MatchOpponent Opponent,
+    string? Tutorial = "Tutorial/Alpha.json")
 {
     private static readonly Lazy<MatchSetup> SinglePlayer = new(Load);
 
@@ -61,9 +60,15 @@ internal sealed record MatchSide(string Deck, string Character, string Portrait,
     /// <summary>Loads the character identity for use in the duel.</summary>
     /// <returns>The leader definition for this side.</returns>
     /// <exception cref="InvalidDataException">The character file is invalid or has no name.</exception>
-    public CardDefinition LoadLeader()
+    public CardDefinition LoadLeader() => LoadCharacter(Character);
+
+    /// <summary>Loads a character file as a leader.</summary>
+    /// <param name="reference">The AppData path of the character file.</param>
+    /// <returns>The leader definition for the character.</returns>
+    /// <exception cref="InvalidDataException">The character file is invalid or has no name.</exception>
+    internal static CardDefinition LoadCharacter(string reference)
     {
-        var path = AppDataJson.ResolveReference(Character);
+        var path = AppDataJson.ResolveReference(reference);
         var character = AppDataJson.Load<CharacterData>(path);
         if (string.IsNullOrWhiteSpace(character.Name))
         {
@@ -75,4 +80,36 @@ internal sealed record MatchSide(string Deck, string Character, string Portrait,
     /// <summary>The character fields a match uses.</summary>
     /// <param name="Name">The display name.</param>
     private sealed record CharacterData(string Name);
+}
+
+/// <summary>
+/// References the opponent of a matchup. The <c>.opponent</c> file holds the gameplay data and names the character
+/// folder, which holds the character's identity and artwork.
+/// </summary>
+/// <param name="Profile">The AppData path of the <c>.opponent</c> file.</param>
+/// <param name="Playmat">An AppData image path or an embedded resource reference.</param>
+internal sealed record MatchOpponent(string Profile, string Playmat)
+{
+    /// <summary>Gets whether all content references are present.</summary>
+    public bool IsComplete => !string.IsNullOrWhiteSpace(Profile) && !string.IsNullOrWhiteSpace(Playmat);
+
+    /// <summary>Gets the AppData path of the opponent's deck recipe.</summary>
+    public string Deck => OpponentProfile.Current.Deck;
+
+    /// <summary>Gets the AppData path of the opponent's portrait image.</summary>
+    public string Portrait => CharacterFile("portrait");
+
+    /// <summary>Loads the opponent character's identity for use in the duel.</summary>
+    /// <returns>The leader definition for the opponent.</returns>
+    /// <exception cref="InvalidDataException">The character file is invalid or has no name.</exception>
+    public CardDefinition LoadLeader() => MatchSide.LoadCharacter(CharacterFile("json"));
+
+    /// <summary>Names a file in the character folder, which shares its name with the folder.</summary>
+    /// <param name="extension">The file extension, without the dot.</param>
+    /// <returns>The AppData-relative path of the file.</returns>
+    private static string CharacterFile(string extension)
+    {
+        var folder = OpponentProfile.Current.Character;
+        return $"{folder}/{folder[(folder.LastIndexOf('/') + 1)..]}.{extension}";
+    }
 }

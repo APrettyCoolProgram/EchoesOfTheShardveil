@@ -26,6 +26,9 @@ public sealed record CardDefinition(string Id, string Name)
     /// <summary>Gets the Aspect of the card, if it has one. No rule uses it yet.</summary>
     public string? Aspect { get; init; }
 
+    /// <summary>Gets the rules this card breaks, or null if it follows all of them.</summary>
+    public CardRuleExceptions? Exceptions { get; init; }
+
     /// <summary>Gets the combat keywords of the card.</summary>
     public CardKeyword Keywords { get; init; }
 
@@ -48,6 +51,16 @@ public sealed record CardDefinition(string Id, string Name)
         return [.. Abilities.Where(ability => ability.Trigger == trigger)];
     }
 }
+
+/// <summary>
+/// The general rules a single card is allowed to break. Each member is null when the card follows that rule, so
+/// new exceptions can be added as members without changing existing cards.
+/// </summary>
+/// <param name="MaxCopiesPerDeck">
+/// The number of copies of this card name a deck may hold, replacing the format's
+/// <see cref="DuelFormat.MaxCopiesPerName"/>, or null to use the format's limit.
+/// </param>
+public sealed record CardRuleExceptions(int? MaxCopiesPerDeck = null);
 
 /// <summary>The kind of a card.</summary>
 public enum CardType

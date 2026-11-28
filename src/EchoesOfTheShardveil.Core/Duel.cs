@@ -799,7 +799,7 @@ public sealed class Duel
             cards.Any(card => !IsPlayableCard(card, Format)) ||
             Format.ExceedsCopyLimit(cards))
         {
-            throw new ArgumentException($"A deck needs {Format.DeckSize} valid playable cards, with at most {Format.MaxCopiesPerName} of each name.",
+            throw new ArgumentException($"A deck needs {Format.DeckSize} valid playable cards, with at most {Format.MaxCopiesPerName} of each name, unless a card sets its own limit.",
                 nameof(deck));
         }
         // Copy the ability lists so a caller cannot change the cards of a running duel.

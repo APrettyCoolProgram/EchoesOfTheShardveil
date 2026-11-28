@@ -38,7 +38,7 @@ There is no CI. Run build and test before calling a change done, and say so if y
 - **Performance:** no allocations in `Update` or `Draw`, and dispose resources in reverse order of creation.
 
 **Ask before changing.**
-- The saved-deck format (`%LocalAppData%/EchoesOfTheShardveil/Decks/AlphaSinglePlayer.json`), since changes can break existing saves.
+- The saved-deck format (`PlayerData/Decks/AlphaSinglePlayer.json` beside the game, or beside the `.app` on macOS; older builds used `%LocalAppData%/EchoesOfTheShardveil/Decks/`), since changes can break existing saves.
 - Card, balance and rules data (`Alpha.cards`, `Rule/*.json`, starter decks, opponent and match configs).
 - Artwork and audio in `Content/` and `AppData/Character/`. All character images under `AppData/Character` (new and revised `.front`, `.side` and `.portrait` assets) must use a transparent PNG background; verify the alpha channel before saving.
 - `AppData/Import`, `Export` and `Database` folders (gitignored, possibly sensitive). Never commit them.

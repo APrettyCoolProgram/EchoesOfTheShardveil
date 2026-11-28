@@ -26,6 +26,7 @@ public sealed class ShippedRulesDataTests
     [Theory]
     [InlineData("Deck/AlphaPlayer.json")]
     [InlineData("Deck/AlphaOpponent.json")]
+    [InlineData("Deck/Rat.json")]
     public void ShippedStarterDeckIsLegal(string file)
     {
         var format = FormatLoader.Load(FormatReference);

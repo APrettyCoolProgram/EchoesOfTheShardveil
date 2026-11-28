@@ -22,6 +22,17 @@ public sealed class ShippedContentTests
         Assert.True(OpponentProfile.Current.CardsToKeepWhenFeeding >= 0);
     }
 
+    /// <summary>The opponent's character folder supplies a name, a portrait and the deck the profile names.</summary>
+    [Fact]
+    public void OpponentCharacterFilesExist()
+    {
+        var opponent = MatchSetup.Current.Opponent;
+
+        Assert.False(string.IsNullOrWhiteSpace(opponent.LoadLeader().Name));
+        Assert.True(File.Exists(AppDataJson.ResolveReference(opponent.Portrait)));
+        Assert.True(File.Exists(AppDataJson.ResolveReference(opponent.Deck)));
+    }
+
     /// <summary>Both starter decks have the format's size and respect the copy limit.</summary>
     /// <param name="opponent">Whether to check the opponent's deck.</param>
     [Theory]

@@ -5,29 +5,35 @@ using EchoesOfTheShardveil.Core;
 
 namespace EchoesOfTheShardveil.Desktop;
 
-/// <summary>Configures how the computer chooses among legal actions.</summary>
+/// <summary>
+/// Describes one opponent's gameplay: its deck and how the computer chooses among legal actions. The character's
+/// identity and artwork live in the character folder it names.
+/// </summary>
+/// <param name="Character">The AppData path of the character folder, such as <c>Character/Enemy/Rat</c>.</param>
+/// <param name="Deck">The AppData path of the deck recipe.</param>
 /// <param name="CardsToKeepWhenFeeding">The number of hand cards to keep after adding a shard.</param>
 /// <param name="SpendSpark">Whether the computer may spend Spark to pay for a card.</param>
 /// <param name="TargetPriority">How to choose among legal targets on the preferred side.</param>
-internal sealed record OpponentProfile(int CardsToKeepWhenFeeding = 1, bool SpendSpark = true,
-    OpponentTargetPriority TargetPriority = OpponentTargetPriority.FirstSlot)
+internal sealed record OpponentProfile(string Character, string Deck, int CardsToKeepWhenFeeding = 1,
+    bool SpendSpark = true, OpponentTargetPriority TargetPriority = OpponentTargetPriority.FirstSlot)
 {
     private static readonly Lazy<OpponentProfile> Loaded = new(Load);
 
-    /// <summary>Gets the profile selected by the active matchup.</summary>
+    /// <summary>Gets the profile of the active matchup's opponent.</summary>
     public static OpponentProfile Current => Loaded.Value;
 
-    /// <summary>Reads the configured profile or uses the original opponent preferences.</summary>
+    /// <summary>Reads the opponent's <c>.opponent</c> file named by the matchup.</summary>
     /// <returns>The validated profile.</returns>
+    /// <exception cref="InvalidDataException">The file is invalid.</exception>
     private static OpponentProfile Load()
     {
-        if (MatchSetup.Current.OpponentProfile is not { } reference)
-        {
-            return new OpponentProfile();
-        }
-
-        var path = AppDataJson.ResolveReference(reference);
+        var path = AppDataJson.ResolveReference(MatchSetup.Current.Opponent.Profile);
         var profile = AppDataJson.Load<OpponentProfile>(path);
+        if (string.IsNullOrWhiteSpace(profile.Character) || profile.Character.EndsWith('/') ||
+            string.IsNullOrWhiteSpace(profile.Deck))
+        {
+            throw new InvalidDataException($"'{path}' must name a character folder and a deck.");
+        }
         if (profile.CardsToKeepWhenFeeding < 0)
         {
             throw new InvalidDataException($"'{path}' must set a nonnegative number of cards to keep when feeding.");

@@ -52,7 +52,7 @@ public static class StarterDeckLoader
             var set = entry?.Set ?? recipe.Set;
             if (entry is null || string.IsNullOrWhiteSpace(entry.Id) || string.IsNullOrWhiteSpace(set) ||
                 !GetPool(set).TryGetValue(entry.Id, out var card) || !Duel.IsPlayableCard(card, format) ||
-                !seen.Add((set, entry.Id)) || entry.Copies < 1 || entry.Copies > format.MaxCopiesPerName)
+                !seen.Add((set, entry.Id)) || entry.Copies < 1 || entry.Copies > format.CopyLimitFor(card))
             {
                 throw new InvalidDataException($"'{path}' has an invalid deck entry for '{entry?.Id}' in set '{set}'.");
             }
