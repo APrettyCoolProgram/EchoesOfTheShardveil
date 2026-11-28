@@ -96,7 +96,7 @@ public sealed class RulesText
     /// <returns>The catalog keyed by the engine keyword ID.</returns>
     private static Dictionary<string, KeywordText> LoadKeywords()
     {
-        var path = AppDataJson.PathFor("Rule", "Keyword.eotsrule");
+        var path = AppDataJson.PathFor("Rule", "Keyword.eotsr");
         var loaded = AppDataJson.Load<Dictionary<string, KeywordText>>(path);
         foreach (var keyword in Keywords)
         {
@@ -149,7 +149,7 @@ public sealed class RulesText
     /// <returns>The complete ability catalog.</returns>
     private static AbilityTextCatalog LoadAbilities()
     {
-        var path = AppDataJson.PathFor("Rule", "Ability.eotsrule");
+        var path = AppDataJson.PathFor("Rule", "Ability.eotsr");
         var loaded = AppDataJson.Load<AbilityTextCatalog>(path);
         if (loaded.Triggers is null || loaded.Targets is null || loaded.Actions is null ||
             Enum.GetValues<AbilityTrigger>().Any(trigger =>

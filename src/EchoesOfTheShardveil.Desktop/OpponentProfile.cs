@@ -22,7 +22,7 @@ internal sealed record OpponentProfile(string Character, string Deck, int CardsT
     /// <summary>Gets the profile of the active matchup's opponent.</summary>
     public static OpponentProfile Current => Loaded.Value;
 
-    /// <summary>Reads the opponent's <c>.opponent</c> file named by the matchup.</summary>
+    /// <summary>Reads the opponent's <c>.eotso</c> file named by the matchup.</summary>
     /// <returns>The validated profile.</returns>
     /// <exception cref="InvalidDataException">The file is invalid.</exception>
     private static OpponentProfile Load()

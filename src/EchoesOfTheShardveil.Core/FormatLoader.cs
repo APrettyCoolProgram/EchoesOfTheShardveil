@@ -7,13 +7,13 @@ namespace EchoesOfTheShardveil.Core;
 public static class FormatLoader
 {
     /// <summary>The file extension of every rule file. The content is JSON.</summary>
-    public const string Extension = ".eotsrule";
+    public const string Extension = ".eotsr";
 
     /// <summary>Reads and validates a duel format.</summary>
-    /// <param name="reference">The AppData-relative path of the format file, such as <c>Rule/AlphaFormat.eotsrule</c>.</param>
+    /// <param name="reference">The AppData-relative path of the format file, such as <c>Rule/AlphaFormat.eotsr</c>.</param>
     /// <returns>The validated duel format.</returns>
     /// <exception cref="InvalidDataException">
-    /// The reference does not end in <c>.eotsrule</c>, or the reference or file content is invalid, or a limit is out of range.
+    /// The reference does not end in <c>.eotsr</c>, or the reference or file content is invalid, or a limit is out of range.
     /// </exception>
     /// <exception cref="IOException">The file cannot be read.</exception>
     public static DuelFormat Load(string reference)

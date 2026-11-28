@@ -1,14 +1,14 @@
 {
-  "format": "Rule/AlphaFormat.eotsrule",
-  "tutorial": "Tutorial/Alpha.json",
+  "format": "Rule/AlphaFormat.eotsr",
+  "tutorial": "Tutorial/HowToPlay.eotst",
   "player": {
     "deck": "Deck/StarterDeck-Alpha.eotsdeck",
-    "character": "Character/Hero/Knight/Knight.json",
+    "character": "Character/Hero/Knight/Knight.eotsci",
     "portrait": "embedded:Board-Hero-Knight.png",
     "playmat": "embedded:Board-Hero-Knight-Playmat.jpg"
   },
   "opponent": {
-    "profile": "Opponent/Rat.opponent",
+    "profile": "Opponent/Rat.eotso",
     "playmat": "embedded:Board-Opponent-Rat-Playmat.jpg"
   }
 }

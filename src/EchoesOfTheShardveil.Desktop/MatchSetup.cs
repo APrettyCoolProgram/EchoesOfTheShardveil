@@ -8,10 +8,10 @@ namespace EchoesOfTheShardveil.Desktop;
 /// <summary>References the content used for a single-player matchup.</summary>
 /// <param name="Format">The AppData path of the format file.</param>
 /// <param name="Player">The player side's content.</param>
-/// <param name="Opponent">The opponent's <c>.opponent</c> file and the playmat for this match.</param>
-/// <param name="Tutorial">The AppData path of the walkthrough, or null to skip it.</param>
+/// <param name="Opponent">The opponent's <c>.eotso</c> file and the playmat for this match.</param>
+/// <param name="Tutorial">The AppData path of the <c>.eotst</c> walkthrough, or null to skip it.</param>
 internal sealed record MatchSetup(string Format, MatchSide Player, MatchOpponent Opponent,
-    string? Tutorial = "Tutorial/Alpha.json")
+    string? Tutorial = "Tutorial/HowToPlay.eotst")
 {
     private static readonly Lazy<MatchSetup> SinglePlayer = new(Load);
 
@@ -29,7 +29,7 @@ internal sealed record MatchSetup(string Format, MatchSide Player, MatchOpponent
     /// <returns>The matchup configuration.</returns>
     private static MatchSetup Load()
     {
-        var path = AppDataJson.PathFor("Match", "AlphaSinglePlayer.json");
+        var path = AppDataJson.PathFor("Battle", "Alpha", "Rats.eotsb");
         var setup = AppDataJson.Load<MatchSetup>(path);
         if (string.IsNullOrWhiteSpace(setup.Format) ||
             setup.Player is not { IsComplete: true } ||
@@ -37,9 +37,9 @@ internal sealed record MatchSetup(string Format, MatchSide Player, MatchOpponent
         {
             throw new InvalidDataException($"'{path}' must specify a format, deck, character, portrait and playmat for the matchup.");
         }
-        if (setup.Tutorial is not null && string.IsNullOrWhiteSpace(setup.Tutorial))
+        if (setup.Tutorial is not null && !setup.Tutorial.EndsWith(".eotst", StringComparison.Ordinal))
         {
-            throw new InvalidDataException($"'{path}' must use a tutorial path or null.");
+            throw new InvalidDataException($"'{path}' must use a .eotst path or null.");
         }
         return setup;
     }
@@ -83,10 +83,10 @@ internal sealed record MatchSide(string Deck, string Character, string Portrait,
 }
 
 /// <summary>
-/// References the opponent of a matchup. The <c>.opponent</c> file holds the gameplay data and names the character
+/// References the opponent of a matchup. The <c>.eotso</c> file holds the gameplay data and names the character
 /// folder, which holds the character's identity and artwork.
 /// </summary>
-/// <param name="Profile">The AppData path of the <c>.opponent</c> file.</param>
+/// <param name="Profile">The AppData path of the <c>.eotso</c> file.</param>
 /// <param name="Playmat">An AppData image path or an embedded resource reference.</param>
 internal sealed record MatchOpponent(string Profile, string Playmat)
 {
@@ -97,12 +97,12 @@ internal sealed record MatchOpponent(string Profile, string Playmat)
     public static string Deck => OpponentProfile.Current.Deck;
 
     /// <summary>Gets the AppData path of the active opponent's portrait image.</summary>
-    public static string Portrait => CharacterFile("portrait");
+    public static string Portrait => CharacterFile("eotscp");
 
     /// <summary>Loads the active opponent character's identity for use in the duel.</summary>
     /// <returns>The leader definition for the opponent.</returns>
     /// <exception cref="InvalidDataException">The character file is invalid or has no name.</exception>
-    public static CardDefinition LoadLeader() => MatchSide.LoadCharacter(CharacterFile("json"));
+    public static CardDefinition LoadLeader() => MatchSide.LoadCharacter(CharacterFile("eotsci"));
 
     /// <summary>Names a file in the character folder, which shares its name with the folder.</summary>
     /// <param name="extension">The file extension, without the dot.</param>

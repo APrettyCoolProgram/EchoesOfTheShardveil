@@ -9,7 +9,7 @@ namespace EchoesOfTheShardveil.Tests.Core;
 /// <summary>Checks that the rules data shipped with Core loads without the desktop app.</summary>
 public sealed class ShippedRulesDataTests
 {
-    private const string FormatReference = "Rule/AlphaFormat.eotsrule";
+    private const string FormatReference = "Rule/AlphaFormat.eotsr";
 
     /// <summary>The shipped format loads and describes a playable duel.</summary>
     [Fact]
@@ -38,7 +38,7 @@ public sealed class ShippedRulesDataTests
         Assert.NotEmpty(deck.Pool);
     }
 
-    /// <summary>A format file must use the .eotsrule extension.</summary>
+    /// <summary>A format file must use the .eotsr extension.</summary>
     [Fact]
     public void FormatFileNeedsTheRuleExtension() =>
         Assert.Throws<InvalidDataException>(() => FormatLoader.Load("Rule/AlphaFormat.json"));
@@ -77,6 +77,6 @@ public sealed class ShippedRulesDataTests
         var format = FormatLoader.Load(FormatReference);
 
         Assert.All(CardSet.Load("Alpha").Values, card => Assert.Equal(format.MaxCopiesPerName, format.CopyLimitFor(card)));
-        Assert.Equal(format.DeckSize, format.CopyLimitFor(CardSet.Load("Enemy")["rat"]));
+        Assert.Equal(format.DeckSize, format.CopyLimitFor(CardSet.Load("Rat")["rat"]));
     }
 }
