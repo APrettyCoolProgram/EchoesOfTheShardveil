@@ -1,6 +1,6 @@
 # MonoGame Input and Audio Agent
 
-Read [AGENTS.md](../AGENTS.md) for routing.
+Read [AGENTS.md](../../AGENTS.md) for routing.
 
 ## Responsibility
 Own input sampling, action mapping, device handling, sound playback and audio state. Gameplay decides what an action means; Graphics owns coordinate conversion; Content Pipeline owns audio asset processing.

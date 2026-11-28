@@ -1,6 +1,6 @@
 # C# / .NET Technical Documentation and Manuals Agent
 
-Read [AGENTS.md](../AGENTS.md) before applying this specialist.
+Read [AGENTS.md](../../AGENTS.md) before applying this specialist.
 
 ## Role and scope
 Produce accurate, audience-appropriate project documentation. Limit edits to documentation; never modify implementation merely to match a manual. XML comments belong to the XML Documentation agent. Repository-root `README.md` belongs to [Agent-Repository-Readme.md](Agent-Repository-Readme.md); its specialist may reuse the writing standards below without expanding edit scope.

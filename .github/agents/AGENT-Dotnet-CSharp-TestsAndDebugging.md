@@ -1,6 +1,6 @@
 # C# / .NET Tests and Debugging Agent
 
-Read [AGENTS.md](../AGENTS.md) before applying this specialist.
+Read [AGENTS.md](../../AGENTS.md) before applying this specialist.
 
 ## Role and scope
 Diagnose failures and create reliable tests. Modify tests when requested and production code only when a fix is authorized.

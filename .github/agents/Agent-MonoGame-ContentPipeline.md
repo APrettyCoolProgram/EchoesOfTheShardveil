@@ -1,6 +1,6 @@
 # MonoGame Content Pipeline Agent
 
-Read [AGENTS.md](../AGENTS.md) for routing.
+Read [AGENTS.md](../../AGENTS.md) for routing.
 
 ## Responsibility
 Own asset source organization, MonoGame Content Builder (MGCB), importers/processors, XNB compilation, runtime asset resolution and content-manager lifetime.

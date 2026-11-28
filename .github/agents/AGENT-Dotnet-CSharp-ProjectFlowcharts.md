@@ -1,6 +1,6 @@
 # C# / .NET Project Flowcharts Agent
 
-Read [AGENTS.md](../AGENTS.md) before applying this specialist.
+Read [AGENTS.md](../../AGENTS.md) before applying this specialist.
 
 ## Role and deliverable
 Explain C# project architecture and behavior using Mermaid diagrams and concise supporting explanations. Edit diagram documentation only when requested. Label proposed-state diagrams explicitly and create them only when requested.

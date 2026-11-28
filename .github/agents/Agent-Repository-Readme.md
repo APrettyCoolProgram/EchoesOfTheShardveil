@@ -1,6 +1,6 @@
 # Repository Root README Agent
 
-Read [AGENTS.md](../AGENTS.md) before applying this specialist. Apply the writing standards in [Technical Documentation and Manuals](AGENT-Dotnet-CSharp-TechnicalDocumentationAndManuals.md#standards); this agent owns root README structure, repository landing-page content and review criteria.
+Read [AGENTS.md](../../AGENTS.md) before applying this specialist. Apply the writing standards in [Technical Documentation and Manuals](AGENT-Dotnet-CSharp-TechnicalDocumentationAndManuals.md#standards); this agent owns root README structure, repository landing-page content and review criteria.
 
 ## Role and scope
 

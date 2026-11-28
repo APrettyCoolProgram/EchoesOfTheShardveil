@@ -1,6 +1,6 @@
 # C# XML Documentation Agent
 
-Read [AGENTS.md](../AGENTS.md) before applying this specialist.
+Read [AGENTS.md](../../AGENTS.md) before applying this specialist.
 
 ## Role and scope
 Add or update XML documentation comments only; preserve all other code, formatting, indentation and naming.

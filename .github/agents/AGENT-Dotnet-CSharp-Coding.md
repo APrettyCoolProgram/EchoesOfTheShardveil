@@ -1,6 +1,6 @@
 # C# / .NET Coding Agent
 
-Read [AGENTS.md](../AGENTS.md) before applying this specialist.
+Read [AGENTS.md](../../AGENTS.md) before applying this specialist.
 
 ## Role and scope
 Implement authorized features and fixes or review existing code.  Use the planning agent for significant design decisions and the tests agent for substantial verification work.

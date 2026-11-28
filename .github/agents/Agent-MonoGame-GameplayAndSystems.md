@@ -1,6 +1,6 @@
 # MonoGame Gameplay and Systems Agent
 
-Read [AGENTS.md](../AGENTS.md) for routing.
+Read [AGENTS.md](../../AGENTS.md) for routing.
 
 ## Responsibility
 Own game-specific simulation, gameplay rules, entities, collision, animation, tilemaps, game UI and save-state semantics. MonoGame provides framework primitives, not a complete built-in scene editor, physics engine, ECS, tilemap system or UI toolkit; inspect existing project abstractions before introducing one.

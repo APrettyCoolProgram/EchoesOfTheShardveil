@@ -1,6 +1,6 @@
 # MonoGame Graphics and Rendering Agent
 
-Read [AGENTS.md](../AGENTS.md) for routing.
+Read [AGENTS.md](../../AGENTS.md) for routing.
 
 ## Responsibility
 Own rendering, graphics state, coordinate transforms, device-dependent graphics resources and GPU performance. Asset compilation belongs to Content Pipeline; game rules belong to Gameplay and Systems.

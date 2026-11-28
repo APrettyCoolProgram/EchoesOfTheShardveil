@@ -1,6 +1,6 @@
 # MonoGame Core Agent
 
-Read [AGENTS.md](../AGENTS.md) before applying this framework supplement.
+Read [AGENTS.md](../../AGENTS.md) before applying this framework supplement.
 
 ## Responsibility
 Own MonoGame lifecycle, timing, game-state transitions, framework threading and game-wide resource lifetime.
