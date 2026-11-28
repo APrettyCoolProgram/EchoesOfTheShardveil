@@ -41,7 +41,7 @@ internal sealed class BoardScreen : IScreen
             var heroPlaymat = Own(LoadMatchTexture(device, match.Player.Playmat));
             var healthAtlas = Own(EmbeddedAssets.LoadPremultipliedTexture(device, "Board-Hero-Health.png"));
             var opponentPortrait = Own(LoadFramedPortrait(device, MatchOpponent.Portrait));
-            var opponentPlaymat = Own(LoadMatchTexture(device, match.Opponent.Playmat));
+            var opponentPlaymat = Own(LoadMatchTexture(device, MatchOpponent.Playmat));
             var heroDropRing = Own(CircleTexture.Create(device, BoardUI.HeroPortraitSize + 6, borderWidth: 3,
                 Color.Transparent));
             var blankBadge = Own(CircleTexture.Create(device, BoardUI.BadgeSize, borderWidth: 1, Color.Black));

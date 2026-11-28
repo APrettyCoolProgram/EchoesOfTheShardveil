@@ -8,7 +8,7 @@ namespace EchoesOfTheShardveil.Desktop;
 /// <summary>References the content used for a single-player matchup.</summary>
 /// <param name="Format">The AppData path of the format file.</param>
 /// <param name="Player">The player side's content.</param>
-/// <param name="Opponent">The opponent's <c>.eotso</c> file and the playmat for this match.</param>
+/// <param name="Opponent">The opponent's <c>.eotso</c> file.</param>
 /// <param name="Tutorial">The AppData path of the <c>.eotst</c> walkthrough, or null to skip it.</param>
 internal sealed record MatchSetup(string Format, MatchSide Player, MatchOpponent Opponent,
     string? Tutorial = "Tutorial/HowToPlay.eotst")
@@ -35,7 +35,7 @@ internal sealed record MatchSetup(string Format, MatchSide Player, MatchOpponent
             setup.Player is not { IsComplete: true } ||
             setup.Opponent is not { IsComplete: true })
         {
-            throw new InvalidDataException($"'{path}' must specify a format, deck, character, portrait and playmat for the matchup.");
+            throw new InvalidDataException($"'{path}' must specify a format, and a deck, character and portrait for the player and an opponent profile.");
         }
         if (setup.Tutorial is not null && !setup.Tutorial.EndsWith(".eotst", StringComparison.Ordinal))
         {
@@ -45,17 +45,20 @@ internal sealed record MatchSetup(string Format, MatchSide Player, MatchOpponent
     }
 }
 
-/// <summary>References the deck, identity and artwork for one side of a matchup.</summary>
+/// <summary>References the deck, identity and portrait for one side of a matchup. The playmat comes from the character.</summary>
 /// <param name="Deck">The AppData path of the deck recipe.</param>
 /// <param name="Character">The AppData path of the character file.</param>
 /// <param name="Portrait">An AppData image path or an embedded resource reference.</param>
-/// <param name="Playmat">An AppData image path or an embedded resource reference.</param>
-internal sealed record MatchSide(string Deck, string Character, string Portrait, string Playmat)
+internal sealed record MatchSide(string Deck, string Character, string Portrait)
 {
     /// <summary>Gets whether all content references are present.</summary>
     public bool IsComplete =>
         !string.IsNullOrWhiteSpace(Deck) && !string.IsNullOrWhiteSpace(Character) &&
-        !string.IsNullOrWhiteSpace(Portrait) && !string.IsNullOrWhiteSpace(Playmat);
+        !string.IsNullOrWhiteSpace(Portrait);
+
+    /// <summary>Gets the playmat named by the character file.</summary>
+    /// <exception cref="InvalidDataException">The character file is invalid or names no playmat.</exception>
+    public string Playmat => LoadPlaymat(Character);
 
     /// <summary>Loads the character identity for use in the duel.</summary>
     /// <returns>The leader definition for this side.</returns>
@@ -77,9 +80,23 @@ internal sealed record MatchSide(string Deck, string Character, string Portrait,
         return new CardDefinition(Path.GetFileNameWithoutExtension(path), character.Name) { Type = CardType.Leader };
     }
 
+    /// <summary>Reads the playmat a character plays on.</summary>
+    /// <param name="reference">The AppData path of the character file.</param>
+    /// <returns>An AppData image path or an embedded resource reference.</returns>
+    /// <exception cref="InvalidDataException">The character file is invalid or names no playmat.</exception>
+    internal static string LoadPlaymat(string reference)
+    {
+        var path = AppDataJson.ResolveReference(reference);
+        var character = AppDataJson.Load<CharacterData>(path);
+        return !string.IsNullOrWhiteSpace(character.Playmat)
+            ? character.Playmat
+            : throw new InvalidDataException($"'{path}' must name a playmat to play a match as this character.");
+    }
+
     /// <summary>The character fields a match uses.</summary>
     /// <param name="Name">The display name.</param>
-    private sealed record CharacterData(string Name);
+    /// <param name="Playmat">The playmat image path or embedded resource reference, if the character has one.</param>
+    private sealed record CharacterData(string Name, string? Playmat = null);
 }
 
 /// <summary>
@@ -87,11 +104,14 @@ internal sealed record MatchSide(string Deck, string Character, string Portrait,
 /// folder, which holds the character's identity and artwork.
 /// </summary>
 /// <param name="Profile">The AppData path of the <c>.eotso</c> file.</param>
-/// <param name="Playmat">An AppData image path or an embedded resource reference.</param>
-internal sealed record MatchOpponent(string Profile, string Playmat)
+internal sealed record MatchOpponent(string Profile)
 {
     /// <summary>Gets whether all content references are present.</summary>
-    public bool IsComplete => !string.IsNullOrWhiteSpace(Profile) && !string.IsNullOrWhiteSpace(Playmat);
+    public bool IsComplete => !string.IsNullOrWhiteSpace(Profile);
+
+    /// <summary>Gets the playmat named by the active opponent's character file.</summary>
+    /// <exception cref="InvalidDataException">The character file is invalid or names no playmat.</exception>
+    public static string Playmat => MatchSide.LoadPlaymat(CharacterFile("eotsci"));
 
     /// <summary>Gets the AppData path of the deck recipe named by the active opponent profile.</summary>
     public static string Deck => OpponentProfile.Current.Deck;

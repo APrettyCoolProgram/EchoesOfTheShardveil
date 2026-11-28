@@ -1,5 +1,5 @@
 {
-  "character": "Character/Enemy/Rat",
+  "character": "Character/Monster/Rat",
   "deck": "Deck/Rat.eotsdeck",
   "cardsToKeepWhenFeeding": 1,
   "spendSpark": true,

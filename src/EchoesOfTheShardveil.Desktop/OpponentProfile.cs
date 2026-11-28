@@ -9,7 +9,7 @@ namespace EchoesOfTheShardveil.Desktop;
 /// Describes one opponent's gameplay: its deck and how the computer chooses among legal actions. The character's
 /// identity and artwork live in the character folder it names.
 /// </summary>
-/// <param name="Character">The AppData path of the character folder, such as <c>Character/Enemy/Rat</c>.</param>
+/// <param name="Character">The AppData path of the character folder, such as <c>Character/Monster/Rat</c>.</param>
 /// <param name="Deck">The AppData path of the deck recipe.</param>
 /// <param name="CardsToKeepWhenFeeding">The number of hand cards to keep after adding a shard.</param>
 /// <param name="SpendSpark">Whether the computer may spend Spark to pay for a card.</param>

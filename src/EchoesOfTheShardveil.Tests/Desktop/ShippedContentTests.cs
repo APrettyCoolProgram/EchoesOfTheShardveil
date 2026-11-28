@@ -31,6 +31,18 @@ public sealed class ShippedContentTests
         Assert.True(File.Exists(AppDataJson.ResolveReference(MatchOpponent.Deck)));
     }
 
+    /// <summary>Each side's playmat comes from its character file, as an embedded image or a file in AppData.</summary>
+    [Fact]
+    public void CharactersSupplyTheirPlaymats()
+    {
+        foreach (var playmat in new[] { MatchSetup.Current.Player.Playmat, MatchOpponent.Playmat })
+        {
+            Assert.False(string.IsNullOrWhiteSpace(playmat));
+            Assert.True(playmat.StartsWith("embedded:", StringComparison.Ordinal) ||
+                File.Exists(AppDataJson.ResolveReference(playmat)), playmat);
+        }
+    }
+
     /// <summary>Both starter decks have the format's size and respect the copy limit.</summary>
     /// <param name="opponent">Whether to check the opponent's deck.</param>
     [Theory]

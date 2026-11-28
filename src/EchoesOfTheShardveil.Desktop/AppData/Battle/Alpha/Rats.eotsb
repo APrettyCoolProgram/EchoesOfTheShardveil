@@ -4,11 +4,9 @@
   "player": {
     "deck": "Deck/StarterDeck-Alpha.eotsdeck",
     "character": "Character/Hero/Knight/Knight.eotsci",
-    "portrait": "embedded:Board-Hero-Knight.png",
-    "playmat": "embedded:Board-Hero-Knight-Playmat.jpg"
+    "portrait": "embedded:Board-Hero-Knight.png"
   },
   "opponent": {
-    "profile": "Opponent/Rat.eotso",
-    "playmat": "embedded:Board-Opponent-Rat-Playmat.jpg"
+    "profile": "Opponent/Rat.eotso"
   }
 }
