@@ -25,7 +25,7 @@ internal sealed record BoardHelp(Tooltip Health, Tooltip Well, Tooltip OpponentH
     /// <returns>The validated tooltips.</returns>
     private static BoardHelp Load()
     {
-        var path = AppDataJson.PathFor("Rule", "BoardHelp.json");
+        var path = AppDataJson.PathFor("Rule", "BoardHelp.eotsrule");
         var help = AppDataJson.Load<BoardHelp>(path);
         var formatText = new FormatText(MatchFormats.Active);
         Tooltip Resolve(Tooltip tooltip)

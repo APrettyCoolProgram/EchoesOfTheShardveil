@@ -6,14 +6,21 @@ namespace EchoesOfTheShardveil.Core;
 /// <summary>Loads deck recipes from AppData and resolves their card IDs.</summary>
 public static class StarterDeckLoader
 {
+    /// <summary>The file extension of every deck file, shipped or saved. The content is JSON.</summary>
+    public const string Extension = ".eotsdeck";
+
     /// <summary>Reads a recipe and verifies its references and copy counts.</summary>
-    /// <param name="file">The AppData-relative recipe path.</param>
+    /// <param name="file">The AppData-relative recipe path, which must end in <c>.eotsdeck</c>.</param>
     /// <param name="format">The format the deck must satisfy.</param>
     /// <returns>The expanded deck and its playable card pool.</returns>
     /// <exception cref="InvalidDataException">The recipe is invalid or its deck is not legal in the format.</exception>
     /// <exception cref="IOException">The recipe or a set cannot be read.</exception>
     public static StarterDeck Load(string file, DuelFormat format)
     {
+        if (!file.EndsWith(Extension, StringComparison.Ordinal))
+        {
+            throw new InvalidDataException($"Deck file '{file}' must end in {Extension}.");
+        }
         var path = AppDataJson.ResolveReference(file);
         var recipe = AppDataJson.Load<DeckRecipe>(path);
         if (recipe.Cards is null)

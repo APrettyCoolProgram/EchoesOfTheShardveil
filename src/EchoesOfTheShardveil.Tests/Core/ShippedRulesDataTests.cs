@@ -9,7 +9,7 @@ namespace EchoesOfTheShardveil.Tests.Core;
 /// <summary>Checks that the rules data shipped with Core loads without the desktop app.</summary>
 public sealed class ShippedRulesDataTests
 {
-    private const string FormatReference = "Rule/AlphaFormat.json";
+    private const string FormatReference = "Rule/AlphaFormat.eotsrule";
 
     /// <summary>The shipped format loads and describes a playable duel.</summary>
     [Fact]
@@ -24,8 +24,8 @@ public sealed class ShippedRulesDataTests
     /// <summary>Both shipped starter decks are legal in the shipped format.</summary>
     /// <param name="file">The deck recipe.</param>
     [Theory]
-    [InlineData("Deck/StarterDeck-Alpha.json")]
-    [InlineData("Deck/Rat.json")]
+    [InlineData("Deck/StarterDeck-Alpha.eotsdeck")]
+    [InlineData("Deck/Rat.eotsdeck")]
     public void ShippedStarterDeckIsLegal(string file)
     {
         var format = FormatLoader.Load(FormatReference);
@@ -37,6 +37,17 @@ public sealed class ShippedRulesDataTests
         Assert.All(deck.Cards, card => Assert.True(Duel.IsPlayableCard(card, format), card.Id));
         Assert.NotEmpty(deck.Pool);
     }
+
+    /// <summary>A format file must use the .eotsrule extension.</summary>
+    [Fact]
+    public void FormatFileNeedsTheRuleExtension() =>
+        Assert.Throws<InvalidDataException>(() => FormatLoader.Load("Rule/AlphaFormat.json"));
+
+    /// <summary>A deck file must use the .eotsdeck extension.</summary>
+    [Fact]
+    public void DeckFileNeedsTheDeckExtension() =>
+        Assert.Throws<InvalidDataException>(() =>
+            StarterDeckLoader.Load("Deck/Rat.json", FormatLoader.Load(FormatReference)));
 
     /// <summary>Every shipped card has rules text and a face summary with all placeholders filled in.</summary>
     [Fact]

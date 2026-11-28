@@ -1,8 +1,8 @@
 {
-  "format": "Rule/AlphaFormat.json",
+  "format": "Rule/AlphaFormat.eotsrule",
   "tutorial": "Tutorial/Alpha.json",
   "player": {
-    "deck": "Deck/StarterDeck-Alpha.json",
+    "deck": "Deck/StarterDeck-Alpha.eotsdeck",
     "character": "Character/Hero/Knight/Knight.json",
     "portrait": "embedded:Board-Hero-Knight.png",
     "playmat": "embedded:Board-Hero-Knight-Playmat.jpg"

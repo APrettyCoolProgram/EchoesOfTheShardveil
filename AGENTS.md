@@ -24,8 +24,10 @@ There is no CI. Run build and test before calling a change done, and say so if y
 
 **Git.** Work on `development`; `main` is updated from it only when the owner releases. Branches such as `0.0-alpha.02` are historical snapshots: never commit to them. Open PRs against `development`. Commit messages: a short imperative subject with no prefix, then a body explaining what and why. Never push to `main` or rewrite history without asking.
 
+**File conventions.** Every deck file, shipped starter decks and saved player decks alike, uses the `.eotsdeck` extension (JSON content), not `.json`. Every rule file in `Rule/` (format, keywords, abilities, board help) uses `.eotsrule`. Other game files follow the same idea: `.eotsset` for card sets, `.opponent` for opponent gameplay data, and `.portrait`, `.front` and `.side` for character images.
+
 **Where things live.**
-- Game data ships in one deployed `AppData/` folder but lives in two projects. Rules data is in `src/EchoesOfTheShardveil.Core/AppData/`: cards (`Set/Alpha/Alpha.cards`), starter decks (`Deck/`), and format rules, keywords and abilities (`Rule/AlphaFormat.json`, `Keyword.json`, `Ability.json`). Presentation data is in `src/EchoesOfTheShardveil.Desktop/AppData/`: match setup (`Match/`), opponent profile (`Opponent/`), board help (`Rule/BoardHelp.json`), tutorial text and character art. Rules and cards are data-driven, so check the data before changing code. Game text belongs in these data files, not in code. The loaders for the rules data (`AppDataJson`, `CardSet`, `FormatLoader`, `StarterDeckLoader`, `RulesText`) are in Core, so the engine and its tests do not depend on the MonoGame app.
+- Game data ships in one deployed `AppData/` folder but lives in two projects. Rules data is in `src/EchoesOfTheShardveil.Core/AppData/`: cards (`Set/Alpha.eotsset`), starter decks (`Deck/`), and format rules, keywords and abilities (`Rule/AlphaFormat.eotsrule`, `Keyword.eotsrule`, `Ability.eotsrule`). Presentation data is in `src/EchoesOfTheShardveil.Desktop/AppData/`: match setup (`Match/`), opponent profile (`Opponent/`), board help (`Rule/BoardHelp.eotsrule`), tutorial text and character art. Rules and cards are data-driven, so check the data before changing code. Game text belongs in these data files, not in code. The loaders for the rules data (`AppDataJson`, `CardSet`, `FormatLoader`, `StarterDeckLoader`, `RulesText`) are in Core, so the engine and its tests do not depend on the MonoGame app.
 - `docs/making-of/alpha-02/` explains the implemented gameplay, architecture, UI, art and audio, and known gaps. Read it before substantial changes.
 - Do not read or reference anything in `.github/development/` unless the owner asks. Ignore `.github/archive/` entirely.
 - Most other `docs/*.md` files are unfilled templates. Update the relevant one when a change affects it.
@@ -38,8 +40,8 @@ There is no CI. Run build and test before calling a change done, and say so if y
 - **Performance:** no allocations in `Update` or `Draw`, and dispose resources in reverse order of creation.
 
 **Ask before changing.**
-- The saved-deck format (`PlayerData/Decks/AlphaSinglePlayer.json` beside the game, or beside the `.app` on macOS; older builds used `%LocalAppData%/EchoesOfTheShardveil/Decks/`), since changes can break existing saves.
-- Card, balance and rules data (`Alpha.cards`, `Rule/*.json`, starter decks, opponent and match configs).
+- The saved-deck format (`PlayerData/Decks/AlphaSinglePlayer.eotsdeck` beside the game, or beside the `.app` on macOS; older builds used `AlphaSinglePlayer.json`, in `PlayerData/Decks/` or `%LocalAppData%/EchoesOfTheShardveil/Decks/`, and are copied to the new name once), since changes can break existing saves.
+- Card, balance and rules data (`Alpha.eotsset`, `Rule/*.eotsrule`, starter decks, opponent and match configs).
 - Artwork and audio in `Content/` and `AppData/Character/`. All character images under `AppData/Character` (new and revised `.front`, `.side` and `.portrait` assets) must use a transparent PNG background; verify the alpha channel before saving.
 - `AppData/Import`, `Export` and `Database` folders (gitignored, possibly sensitive). Never commit them.
 - Version numbers, the license, `.csproj`, `Directory.Build.props`, `global.json` and publish settings.

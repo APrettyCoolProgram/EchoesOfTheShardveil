@@ -15,7 +15,7 @@ public sealed class SavedDeckTests
     {
         using var folder = new TemporaryFolder();
 
-        var saved = new SavedDeck(Path.Combine(folder.Root, "Decks", "deck.json"));
+        var saved = new SavedDeck(Path.Combine(folder.Root, "Decks", "deck.eotsdeck"));
 
         Assert.False(saved.UsedStarterFallback);
         Assert.Equal(StarterDecks.Create(), saved.ActiveDeck);
@@ -35,7 +35,7 @@ public sealed class SavedDeckTests
     {
         using var folder = new TemporaryFolder();
 
-        var saved = new SavedDeck(folder.Write("deck.json", content));
+        var saved = new SavedDeck(folder.Write("deck.eotsdeck", content));
 
         Assert.True(saved.UsedStarterFallback);
         Assert.Equal(StarterDecks.Create(), saved.ActiveDeck);
@@ -46,7 +46,7 @@ public sealed class SavedDeckTests
     public void AppliedDeckRoundTrips()
     {
         using var folder = new TemporaryFolder();
-        var path = folder.Write("deck.json", "not json");
+        var path = folder.Write("deck.eotsdeck", "not json");
         var saved = new SavedDeck(path);
 
         Assert.True(saved.TryApply(Entries(StarterDecks.Create().Reverse())));
@@ -64,7 +64,7 @@ public sealed class SavedDeckTests
     public void IllegalDraftIsNotSaved()
     {
         using var folder = new TemporaryFolder();
-        var path = Path.Combine(folder.Root, "deck.json");
+        var path = Path.Combine(folder.Root, "deck.eotsdeck");
         var saved = new SavedDeck(path);
 
         Assert.False(saved.TryApply(Entries(StarterDecks.Create().Skip(1))));

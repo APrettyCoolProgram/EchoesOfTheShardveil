@@ -84,6 +84,25 @@ public sealed class PlayerDataLocationTests
         Assert.Equal("old deck", File.ReadAllText(legacy));
     }
 
+    /// <summary>A deck in PlayerData with the old .json name is copied to the .eotsdeck name and the original is kept.</summary>
+    [Fact]
+    public void OldJsonNameInPlayerDataIsCopiedToTheNewName()
+    {
+        using var folder = new TemporaryFolder();
+        var game = Path.Combine(folder.Root, "game");
+        var user = Path.Combine(folder.Root, "user");
+        var older = Path.Combine(game, "PlayerData", "Decks", "AlphaSinglePlayer.json");
+        Directory.CreateDirectory(Path.GetDirectoryName(older)!);
+        File.WriteAllText(older, "json name deck");
+
+        var result = PlayerDataLocation.Resolve(Path.Combine(game, "Echoes"), game, user, [user]);
+
+        var current = PlayerDataLocation.DeckPath(result.Path);
+        Assert.EndsWith(".eotsdeck", current, StringComparison.Ordinal);
+        Assert.Equal("json name deck", File.ReadAllText(current));
+        Assert.Equal("json name deck", File.ReadAllText(older));
+    }
+
     /// <summary>A deck already in PlayerData is never replaced by an older one.</summary>
     [Fact]
     public void ExistingSaveIsNotOverwrittenByMigration()

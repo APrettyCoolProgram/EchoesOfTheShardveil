@@ -17,8 +17,8 @@ public sealed class LoadErrorTests
     [InlineData("Deck/../../secret.json")]
     [InlineData("/rooted.json")]
     [InlineData("C:/rooted.json")]
-    [InlineData("Deck\\StarterDeck-Alpha.json")]
-    [InlineData("Deck//StarterDeck-Alpha.json")]
+    [InlineData("Deck\\StarterDeck-Alpha.eotsdeck")]
+    [InlineData("Deck//StarterDeck-Alpha.eotsdeck")]
     public void UnsafeReferencesAreRejected(string reference) =>
         Assert.Throws<InvalidDataException>(() => AppDataJson.ResolveReference(reference));
 
@@ -64,10 +64,16 @@ public sealed class LoadErrorTests
     {
         // Sets load only from AppData, so this writes a throwaway set into the test output's copy of Core's data.
         var name = "Test" + Guid.NewGuid().ToString("N");
-        using var folder = new TemporaryFolder(AppDataJson.PathFor("Set", name));
-        folder.Write(name + ".cards", content.Replace("$NAME", name, StringComparison.Ordinal));
-
-        Assert.Throws<InvalidDataException>(() => CardSet.Load(name));
+        var path = AppDataJson.PathFor("Set", name + ".eotsset");
+        File.WriteAllText(path, content.Replace("$NAME", name, StringComparison.Ordinal));
+        try
+        {
+            Assert.Throws<InvalidDataException>(() => CardSet.Load(name));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
     }
 
     /// <summary>A set name cannot be a path.</summary>

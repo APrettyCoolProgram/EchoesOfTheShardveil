@@ -1,6 +1,8 @@
 // 261128_code
 // 261128_documentation
 
+using EchoesOfTheShardveil.Core;
+
 namespace EchoesOfTheShardveil.Desktop;
 
 /// <summary>Where the player's own data lives: the folder chosen, and whether it is the fallback.</summary>
@@ -29,9 +31,12 @@ internal static class PlayerDataLocation
     private const string DecksFolderName = "Decks";
 
     /// <summary>The file name of the single-player saved deck.</summary>
-    private const string DeckFileName = "AlphaSinglePlayer.json";
+    private const string DeckFileName = "AlphaSinglePlayer" + StarterDeckLoader.Extension;
 
-    /// <summary>Chooses the PlayerData folder for this run and migrates an older saved deck into it.</summary>
+    /// <summary>The file name older builds gave the single-player saved deck. Its content is the same.</summary>
+    private const string OlderDeckFileName = "AlphaSinglePlayer.json";
+
+    /// <summary>Chooses the PlayerData folder for this run and migrates an older saved deck into it, whether it was in an older folder or had the old .json name.</summary>
     /// <returns>The folder to use.</returns>
     public static PlayerDataFolder Resolve()
     {
@@ -50,7 +55,9 @@ internal static class PlayerDataLocation
     /// <param name="baseDirectory">The managed application's base directory, used when running under dotnet.</param>
     /// <param name="userDataRoot">The OS user data folder, such as LocalApplicationData.</param>
     /// <param name="legacyRoots">The folders older builds may have saved into, searched in order.</param>
-    /// <returns>The folder to use, with an older saved deck copied in if one was found.</returns>
+    /// <returns>
+    /// The folder to use, with an older saved deck copied in under the <c>.eotsdeck</c> name if one was found.
+    /// </returns>
     public static PlayerDataFolder Resolve(string? processPath, string baseDirectory, string userDataRoot,
         IReadOnlyList<string> legacyRoots)
     {
@@ -58,7 +65,9 @@ internal static class PlayerDataLocation
         var folder = IsWritable(beside)
             ? new PlayerDataFolder(beside, UsedFallback: false)
             : new PlayerDataFolder(Path.Combine(userDataRoot, UserFolderName, FolderName), UsedFallback: true);
-        var legacy = legacyRoots.Select(root => Path.Combine(root, UserFolderName, DecksFolderName, DeckFileName))
+        // A deck with the old .json name already in PlayerData comes first, then the older user folders.
+        var legacy = legacyRoots.Select(root => Path.Combine(root, UserFolderName, DecksFolderName, OlderDeckFileName))
+            .Prepend(Path.Combine(folder.Path, DecksFolderName, OlderDeckFileName))
             .FirstOrDefault(File.Exists);
         if (legacy is not null)
         {
@@ -142,7 +151,7 @@ internal static class PlayerDataLocation
         }
     }
 
-    /// <summary>Copies a saved deck from an older location when the new location has none. The original is kept.</summary>
+    /// <summary>Copies a saved deck from an older location or name when the new one has none. The original is kept.</summary>
     /// <param name="legacyPath">Where older versions saved the deck.</param>
     /// <param name="targetPath">Where the deck is saved now.</param>
     private static void Migrate(string legacyPath, string targetPath)

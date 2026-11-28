@@ -13,7 +13,7 @@ public static class CardSet
         new(StringComparer.Ordinal);
 
     /// <summary>Reads the named set and indexes its cards by their stable IDs.</summary>
-    /// <param name="setName">The name shared by the set folder and its .cards file.</param>
+    /// <param name="setName">The set name, which is also the name of its .eotsset file in the Set folder.</param>
     /// <returns>The set's cards keyed by ID.</returns>
     /// <exception cref="InvalidDataException">The file does not contain a valid card set.</exception>
     public static IReadOnlyDictionary<string, CardDefinition> Load(string setName) => GetSet(setName).Cards;
@@ -42,7 +42,7 @@ public static class CardSet
     /// <returns>The set's cards and presentation metadata.</returns>
     private static LoadedSet Read(string setName)
     {
-        var path = AppDataJson.PathFor("Set", setName, setName + ".cards");
+        var path = AppDataJson.PathFor("Set", setName + ".eotsset");
         var set = AppDataJson.Load<SetData>(path);
         if (set.Name != setName || set.Cards is not { Length: > 0 })
         {
@@ -66,7 +66,7 @@ public static class CardSet
             var presentation = AppDataJson.ReadElement<CardPresentation>(entry, path);
             if (presentation.Artwork is { } image)
             {
-                presentation = presentation with { Artwork = AppDataJson.ResolveReference($"Set/{setName}/{image}") };
+                presentation = presentation with { Artwork = AppDataJson.ResolveReference($"Set/{image}") };
             }
             if (presentation.Artwork is not null || !string.IsNullOrWhiteSpace(presentation.FlavorText))
             {
@@ -77,13 +77,13 @@ public static class CardSet
         return new LoadedSet(cards, metadata);
     }
 
-    /// <summary>The top-level fields in a .cards file.</summary>
+    /// <summary>The top-level fields in a .eotsset file.</summary>
     /// <param name="Name">The set name.</param>
     /// <param name="Cards">The card definitions.</param>
     private sealed record SetData(string Name, JsonElement[] Cards);
 
     /// <summary>Optional presentation metadata stored alongside a card definition.</summary>
-    /// <param name="Artwork">The image path relative to the set folder.</param>
+    /// <param name="Artwork">The image path relative to the Set folder.</param>
     /// <param name="FlavorText">Optional card lore shown in the deckbuilder.</param>
     public sealed record CardPresentation(string? Artwork = null, string? FlavorText = null);
 
