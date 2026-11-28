@@ -1,13 +1,13 @@
-// 261127_code
-// 261127_documentation
+// 261128_code
+// 261128_documentation
 
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace EchoesOfTheShardveil.Desktop;
+namespace EchoesOfTheShardveil.Core;
 
-/// <summary>Reads JSON files distributed with the desktop app.</summary>
-internal static class AppDataJson
+/// <summary>Reads the JSON data files shipped beside the game, whichever project owns them.</summary>
+public static class AppDataJson
 {
     private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
     {
@@ -16,10 +16,11 @@ internal static class AppDataJson
     };
 
     // Fully extracted single-file builds can report the extraction cache as BaseDirectory.
-    // Their AppData is shipped beside the app host. With dotnet MyApp.dll it lives beside the DLL.
+    // The AppData folder is shipped beside the app host, holding the rules data from Core and the presentation
+    // data from Desktop. With dotnet MyApp.dll it lives beside the DLL.
     private static readonly string AppDataDirectory = Path.Combine(GetDeploymentDirectory(), "AppData");
 
-    /// <summary>Gets the directory from which the desktop app was deployed.</summary>
+    /// <summary>Gets the directory from which the game was deployed.</summary>
     /// <returns>The app host directory, or the managed application's base directory under dotnet.</returns>
     private static string GetDeploymentDirectory()
     {

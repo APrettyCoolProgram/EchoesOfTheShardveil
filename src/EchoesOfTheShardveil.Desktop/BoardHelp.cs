@@ -1,6 +1,8 @@
 // 261127_code
 // 261127_documentation
 
+using EchoesOfTheShardveil.Core;
+
 namespace EchoesOfTheShardveil.Desktop;
 
 /// <summary>Help text for the board's badges and card counters.</summary>

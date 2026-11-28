@@ -4,4 +4,14 @@
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- The rules data (cards, keywords, abilities, format rules and starter decks). It ships in the same AppData
+         folder as the desktop app's own data, and flows to the output and publish folders of every project that
+         references Core. -->
+    <None Update="AppData/**/*"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest"
+          ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
 </Project>

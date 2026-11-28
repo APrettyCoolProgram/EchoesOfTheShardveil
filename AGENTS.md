@@ -8,7 +8,7 @@ Use this file to coordinate specialist agents for .NET and C# repositories. Thes
 
 These rules are specific to this repository. Where they conflict with a generic specialist, these win.
 
-**Project.** A digital CCG (card duels, dungeon crawling, visual novel elements) across multiple worlds. Today (0.0-alpha.02) only single-player duels against a computer opponent exist. Stack: C# 15 on .NET 11 (SDK pinned in `src/global.json`), MonoGame DesktopGL, xUnit v3 on Microsoft.Testing.Platform. Solution: `src/EchoesOfTheShardveil.slnx` with `Core` (rules engine, no UI, deterministic), `Desktop` (MonoGame app, screens, data loading) and `Tests`.
+**Project.** A digital CCG (card duels, dungeon crawling, visual novel elements) across multiple worlds. Today (0.0-alpha.02) only single-player duels against a computer opponent exist. Stack: C# 15 on .NET 11 (SDK pinned in `src/global.json`), MonoGame DesktopGL, xUnit v3 on Microsoft.Testing.Platform. Solution: `src/EchoesOfTheShardveil.slnx` with `Core` (rules engine, rules data and its loaders, no UI, deterministic), `Desktop` (MonoGame app, screens, data loading) and `Tests`.
 
 **Machines.** The owner works on macOS ("PendolaPass", osx-arm64) and Windows 11 ("Speranza", win-x64). Everything must work on both: use `Path.Combine`, never hardcode separators or drive letters, give both bash and PowerShell/cmd versions of scripts, and watch file-name case and line endings.
 
@@ -25,7 +25,7 @@ There is no CI. Run build and test before calling a change done, and say so if y
 **Git.** Work on `development`; `main` is updated from it only when the owner releases. Branches such as `0.0-alpha.02` are historical snapshots: never commit to them. Open PRs against `development`. Commit messages: a short imperative subject with no prefix, then a body explaining what and why. Never push to `main` or rewrite history without asking.
 
 **Where things live.**
-- Game data is in `src/EchoesOfTheShardveil.Desktop/AppData/`: cards (`Set/Alpha/Alpha.cards`), decks, match setup, opponents, rules and keywords (`Rule/`), tutorial text and character art. Rules and cards are data-driven, so check the data before changing code. Game text belongs in these data files, not in code.
+- Game data ships in one deployed `AppData/` folder but lives in two projects. Rules data is in `src/EchoesOfTheShardveil.Core/AppData/`: cards (`Set/Alpha/Alpha.cards`), starter decks (`Deck/`), and format rules, keywords and abilities (`Rule/AlphaFormat.json`, `Keyword.json`, `Ability.json`). Presentation data is in `src/EchoesOfTheShardveil.Desktop/AppData/`: match setup (`Match/`), opponent profile (`Opponent/`), board help (`Rule/BoardHelp.json`), tutorial text and character art. Rules and cards are data-driven, so check the data before changing code. Game text belongs in these data files, not in code. The loaders for the rules data (`AppDataJson`, `CardSet`, `FormatLoader`, `StarterDeckLoader`, `RulesText`) are in Core, so the engine and its tests do not depend on the MonoGame app.
 - `docs/making-of/alpha-02/` explains the implemented gameplay, architecture, UI, art and audio, and known gaps. Read it before substantial changes.
 - Do not read or reference anything in `.github/development/` unless the owner asks. Ignore `.github/archive/` entirely.
 - Most other `docs/*.md` files are unfilled templates. Update the relevant one when a change affects it.

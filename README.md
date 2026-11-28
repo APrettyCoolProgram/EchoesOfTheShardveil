@@ -5,7 +5,7 @@
   <br>
   <br>
 
-  ![RELEASE](https://img.shields.io/badge/Version-0.0--alpha.3-teal)&nbsp;
+  ![RELEASE](https://img.shields.io/badge/Version-0.0--alpha.03-teal)&nbsp;
   ![LICENSE](https://img.shields.io/badge/License-Apache-blue)&nbsp;
   ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20MacOS-lightgrey)&nbsp;
 
@@ -36,7 +36,7 @@ dotnet test
 dotnet run --project EchoesOfTheShardveil.Desktop
 ```
 
-The build copies the game's `AppData` directory alongside the executable. Keep that directory with the game if you move the build output.
+The build copies the game's `AppData` directory (rules data from Core plus the app's own data) alongside the executable. Keep that directory with the game if you move the build output.
 
 ## Repository layout
 
@@ -44,7 +44,8 @@ The build copies the game's `AppData` directory alongside the executable. Keep t
 | --- | --- |
 | [Core](src/EchoesOfTheShardveil.Core/) | Deterministic duel rules and card behavior |
 | [Desktop](src/EchoesOfTheShardveil.Desktop/) | MonoGame app, screens, input, rendering, and data loading |
-| [AppData](src/EchoesOfTheShardveil.Desktop/AppData/) | Card sets, decks, rules, tutorials, and character art |
+| [Rules data](src/EchoesOfTheShardveil.Core/AppData/) | Card sets, starter decks, format rules, keywords, and abilities |
+| [AppData](src/EchoesOfTheShardveil.Desktop/AppData/) | Match setup, tutorials, board help, and character art |
 | [Tests](src/EchoesOfTheShardveil.Tests/) | xUnit v3 tests run through Microsoft.Testing.Platform |
 
 The [making of alpha.02](docs/making-of/alpha-02/README.md) documents the history, gameplay, architecture, interface, and artwork of that snapshot. [AGENTS.md](AGENTS.md) describes the repository's development conventions.

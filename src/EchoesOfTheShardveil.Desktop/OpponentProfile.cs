@@ -1,6 +1,8 @@
 // 261127_code
 // 261127_documentation
 
+using EchoesOfTheShardveil.Core;
+
 namespace EchoesOfTheShardveil.Desktop;
 
 /// <summary>Configures how the computer chooses among legal actions.</summary>

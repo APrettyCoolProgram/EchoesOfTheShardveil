@@ -1,14 +1,13 @@
-// 261127_code
-// 261127_documentation
+// 261128_code
+// 261128_documentation
 
 using System.Collections.Concurrent;
 using System.Text.Json;
-using EchoesOfTheShardveil.Core;
 
-namespace EchoesOfTheShardveil.Desktop;
+namespace EchoesOfTheShardveil.Core;
 
-/// <summary>Loads card definitions from an AppData set file for use by the desktop game.</summary>
-internal static class CardSet
+/// <summary>Loads card definitions from an AppData set file for the engine and its clients.</summary>
+public static class CardSet
 {
     private static readonly ConcurrentDictionary<string, LoadedSet> Sets =
         new(StringComparer.Ordinal);
@@ -26,7 +25,7 @@ internal static class CardSet
     public static CardPresentation? GetPresentation(string setName, string cardId) =>
         GetSet(setName).Presentation.GetValueOrDefault(cardId);
 
-    /// <summary>Gets the cached set and its desktop metadata.</summary>
+    /// <summary>Gets the cached set and its presentation metadata.</summary>
     /// <param name="setName">The set name.</param>
     /// <returns>The loaded set.</returns>
     private static LoadedSet GetSet(string setName)
@@ -83,12 +82,12 @@ internal static class CardSet
     /// <param name="Cards">The card definitions.</param>
     private sealed record SetData(string Name, JsonElement[] Cards);
 
-    /// <summary>Optional desktop metadata stored alongside a card definition.</summary>
+    /// <summary>Optional presentation metadata stored alongside a card definition.</summary>
     /// <param name="Artwork">The image path relative to the set folder.</param>
     /// <param name="FlavorText">Optional card lore shown in the deckbuilder.</param>
-    internal sealed record CardPresentation(string? Artwork = null, string? FlavorText = null);
+    public sealed record CardPresentation(string? Artwork = null, string? FlavorText = null);
 
-    /// <summary>A set's engine definitions and desktop metadata.</summary>
+    /// <summary>A set's engine definitions and presentation metadata.</summary>
     /// <param name="Cards">The card definitions keyed by ID.</param>
     /// <param name="Presentation">Presentation metadata keyed by card ID.</param>
     private sealed record LoadedSet(IReadOnlyDictionary<string, CardDefinition> Cards,

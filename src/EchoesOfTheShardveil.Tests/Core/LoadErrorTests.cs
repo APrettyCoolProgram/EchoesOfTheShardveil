@@ -2,9 +2,8 @@
 // 261128_documentation
 
 using EchoesOfTheShardveil.Core;
-using EchoesOfTheShardveil.Desktop;
 
-namespace EchoesOfTheShardveil.Tests.Desktop;
+namespace EchoesOfTheShardveil.Tests.Core;
 
 /// <summary>Checks that broken data files are reported rather than half loaded.</summary>
 public sealed class LoadErrorTests
@@ -63,7 +62,7 @@ public sealed class LoadErrorTests
     [InlineData("""{ "name": "$NAME", "cards": [ { "id": "a", "name": "A", "artwork": "../a.png" } ] }""")]
     public void BrokenCardSetIsRejected(string content)
     {
-        // Sets load only from AppData, so this writes a throwaway set into the test output's copy.
+        // Sets load only from AppData, so this writes a throwaway set into the test output's copy of Core's data.
         var name = "Test" + Guid.NewGuid().ToString("N");
         using var folder = new TemporaryFolder(AppDataJson.PathFor("Set", name));
         folder.Write(name + ".cards", content.Replace("$NAME", name, StringComparison.Ordinal));

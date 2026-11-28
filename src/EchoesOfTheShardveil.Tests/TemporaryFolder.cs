@@ -1,7 +1,7 @@
 // 261128_code
 // 261128_documentation
 
-namespace EchoesOfTheShardveil.Tests.Desktop;
+namespace EchoesOfTheShardveil.Tests;
 
 /// <summary>A folder for a test's own files, deleted when the test ends.</summary>
 internal sealed class TemporaryFolder : IDisposable
