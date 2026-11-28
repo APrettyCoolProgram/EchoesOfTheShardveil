@@ -2,7 +2,7 @@
   "format": "Rule/AlphaFormat.json",
   "tutorial": "Tutorial/Alpha.json",
   "player": {
-    "deck": "Deck/AlphaPlayer.json",
+    "deck": "Deck/StarterDeck-Alpha.json",
     "character": "Character/Hero/Knight/Knight.json",
     "portrait": "embedded:Board-Hero-Knight.png",
     "playmat": "embedded:Board-Hero-Knight-Playmat.jpg"

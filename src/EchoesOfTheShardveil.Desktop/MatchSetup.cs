@@ -23,7 +23,7 @@ internal sealed record MatchSetup(string Format, MatchSide Player, MatchOpponent
     /// <returns>The duel waiting for mulligans.</returns>
     public static Duel CreateDuel(IReadOnlyList<CardDefinition>? playerDeck = null) =>
         new(playerDeck ?? StarterDecks.Create(), StarterDecks.Create(opponentDeck: true), format: MatchFormats.Active,
-            playerOneLeader: Current.Player.LoadLeader(), playerTwoLeader: Current.Opponent.LoadLeader());
+            playerOneLeader: Current.Player.LoadLeader(), playerTwoLeader: MatchOpponent.LoadLeader());
 
     /// <summary>Reads the configured matchup and verifies its required references.</summary>
     /// <returns>The matchup configuration.</returns>
@@ -93,16 +93,16 @@ internal sealed record MatchOpponent(string Profile, string Playmat)
     /// <summary>Gets whether all content references are present.</summary>
     public bool IsComplete => !string.IsNullOrWhiteSpace(Profile) && !string.IsNullOrWhiteSpace(Playmat);
 
-    /// <summary>Gets the AppData path of the opponent's deck recipe.</summary>
-    public string Deck => OpponentProfile.Current.Deck;
+    /// <summary>Gets the AppData path of the deck recipe named by the active opponent profile.</summary>
+    public static string Deck => OpponentProfile.Current.Deck;
 
-    /// <summary>Gets the AppData path of the opponent's portrait image.</summary>
-    public string Portrait => CharacterFile("portrait");
+    /// <summary>Gets the AppData path of the active opponent's portrait image.</summary>
+    public static string Portrait => CharacterFile("portrait");
 
-    /// <summary>Loads the opponent character's identity for use in the duel.</summary>
+    /// <summary>Loads the active opponent character's identity for use in the duel.</summary>
     /// <returns>The leader definition for the opponent.</returns>
     /// <exception cref="InvalidDataException">The character file is invalid or has no name.</exception>
-    public CardDefinition LoadLeader() => MatchSide.LoadCharacter(CharacterFile("json"));
+    public static CardDefinition LoadLeader() => MatchSide.LoadCharacter(CharacterFile("json"));
 
     /// <summary>Names a file in the character folder, which shares its name with the folder.</summary>
     /// <param name="extension">The file extension, without the dot.</param>

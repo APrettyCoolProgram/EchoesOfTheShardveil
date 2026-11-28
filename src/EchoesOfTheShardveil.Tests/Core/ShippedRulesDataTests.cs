@@ -24,8 +24,7 @@ public sealed class ShippedRulesDataTests
     /// <summary>Both shipped starter decks are legal in the shipped format.</summary>
     /// <param name="file">The deck recipe.</param>
     [Theory]
-    [InlineData("Deck/AlphaPlayer.json")]
-    [InlineData("Deck/AlphaOpponent.json")]
+    [InlineData("Deck/StarterDeck-Alpha.json")]
     [InlineData("Deck/Rat.json")]
     public void ShippedStarterDeckIsLegal(string file)
     {
@@ -55,5 +54,18 @@ public sealed class ShippedRulesDataTests
             Assert.All(rules.Append(summary), line => Assert.DoesNotContain('{', line));
             Assert.True(rules.Length == 0 || !string.IsNullOrWhiteSpace(summary), card.Id);
         });
+    }
+
+    /// <summary>
+    /// Alpha cards keep the format's copy limit, so the deckbuilder can add back a removed card, and only the Rat
+    /// has its own limit.
+    /// </summary>
+    [Fact]
+    public void ShippedCopyLimitsAreAsExpected()
+    {
+        var format = FormatLoader.Load(FormatReference);
+
+        Assert.All(CardSet.Load("Alpha").Values, card => Assert.Equal(format.MaxCopiesPerName, format.CopyLimitFor(card)));
+        Assert.Equal(format.DeckSize, format.CopyLimitFor(CardSet.Load("Enemy")["rat"]));
     }
 }

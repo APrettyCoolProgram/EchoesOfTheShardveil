@@ -11,7 +11,7 @@ internal static class StarterDecks
     private static readonly Lazy<StarterDeck> Player = new(() =>
         StarterDeckLoader.Load(MatchSetup.Current.Player.Deck, MatchFormats.Active));
     private static readonly Lazy<StarterDeck> Opponent = new(() =>
-        StarterDeckLoader.Load(MatchSetup.Current.Opponent.Deck, MatchFormats.Active));
+        StarterDeckLoader.Load(MatchOpponent.Deck, MatchFormats.Active));
 
     /// <summary>Creates a copy of the requested starter deck.</summary>
     /// <param name="opponentDeck">Whether to use the opponent's deck recipe.</param>

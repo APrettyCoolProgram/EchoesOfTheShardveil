@@ -37,7 +37,7 @@ internal static class PlayerDataLocation
     {
         var userData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData,
             Environment.SpecialFolderOption.DoNotVerify);
-        var folder = Resolve(Environment.ProcessPath, AppContext.BaseDirectory, userData);
+        var folder = Resolve(Environment.ProcessPath, AppContext.BaseDirectory, userData, GetLegacyRoots(userData));
         if (folder.UsedFallback)
         {
             Console.Error.WriteLine($"PlayerData beside the game is not writable. Using {folder.Path}.");
@@ -49,15 +49,42 @@ internal static class PlayerDataLocation
     /// <param name="processPath">The path of the running executable, if known.</param>
     /// <param name="baseDirectory">The managed application's base directory, used when running under dotnet.</param>
     /// <param name="userDataRoot">The OS user data folder, such as LocalApplicationData.</param>
+    /// <param name="legacyRoots">The folders older builds may have saved into, searched in order.</param>
     /// <returns>The folder to use, with an older saved deck copied in if one was found.</returns>
-    public static PlayerDataFolder Resolve(string? processPath, string baseDirectory, string userDataRoot)
+    public static PlayerDataFolder Resolve(string? processPath, string baseDirectory, string userDataRoot,
+        IReadOnlyList<string> legacyRoots)
     {
         var beside = Path.Combine(GetPortableRoot(processPath, baseDirectory), FolderName);
         var folder = IsWritable(beside)
             ? new PlayerDataFolder(beside, UsedFallback: false)
             : new PlayerDataFolder(Path.Combine(userDataRoot, UserFolderName, FolderName), UsedFallback: true);
-        Migrate(Path.Combine(userDataRoot, UserFolderName, DecksFolderName, DeckFileName), DeckPath(folder.Path));
+        var legacy = legacyRoots.Select(root => Path.Combine(root, UserFolderName, DecksFolderName, DeckFileName))
+            .FirstOrDefault(File.Exists);
+        if (legacy is not null)
+        {
+            Migrate(legacy, DeckPath(folder.Path));
+        }
         return folder;
+    }
+
+    /// <summary>
+    /// Lists the folders where an older build may have saved a deck. Where LocalApplicationData points on macOS
+    /// has varied between .NET versions, so the XDG data folder and Application Support are both searched.
+    /// </summary>
+    /// <param name="userDataRoot">The current LocalApplicationData folder.</param>
+    /// <returns>The distinct candidate folders, most likely first.</returns>
+    private static string[] GetLegacyRoots(string userDataRoot)
+    {
+        var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        var roots = new List<string> { userDataRoot };
+        if (home.Length > 0)
+        {
+            roots.Add(Path.Combine(home, ".local", "share"));
+            roots.Add(Path.Combine(home, "Library", "Application Support"));
+        }
+        roots.Add(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData,
+            Environment.SpecialFolderOption.DoNotVerify));
+        return [.. roots.Where(root => root.Length > 0).Distinct(StringComparer.Ordinal)];
     }
 
     /// <summary>Gets the save path of the single-player deck inside a PlayerData folder.</summary>

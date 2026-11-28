@@ -17,8 +17,8 @@ public sealed class LoadErrorTests
     [InlineData("Deck/../../secret.json")]
     [InlineData("/rooted.json")]
     [InlineData("C:/rooted.json")]
-    [InlineData("Deck\\AlphaPlayer.json")]
-    [InlineData("Deck//AlphaPlayer.json")]
+    [InlineData("Deck\\StarterDeck-Alpha.json")]
+    [InlineData("Deck//StarterDeck-Alpha.json")]
     public void UnsafeReferencesAreRejected(string reference) =>
         Assert.Throws<InvalidDataException>(() => AppDataJson.ResolveReference(reference));
 

@@ -16,7 +16,7 @@ public sealed class PlayerDataLocationTests
         var game = Path.Combine(folder.Root, "game");
         var user = Path.Combine(folder.Root, "user");
 
-        var result = PlayerDataLocation.Resolve(Path.Combine(game, "Echoes"), game, user);
+        var result = PlayerDataLocation.Resolve(Path.Combine(game, "Echoes"), game, user, [user]);
 
         Assert.Equal(Path.Combine(game, "PlayerData"), result.Path);
         Assert.False(result.UsedFallback);
@@ -36,7 +36,7 @@ public sealed class PlayerDataLocationTests
         Directory.CreateDirectory(macOs);
 
         var result = PlayerDataLocation.Resolve(Path.Combine(macOs, "Echoes"), macOs,
-            Path.Combine(folder.Root, "user"));
+            Path.Combine(folder.Root, "user"), []);
 
         Assert.Equal(Path.Combine(folder.Root, "PlayerData"), result.Path);
         Assert.False(result.UsedFallback);
@@ -62,7 +62,7 @@ public sealed class PlayerDataLocationTests
         var blocker = folder.Write("game", "not a folder");
         var user = Path.Combine(folder.Root, "user");
 
-        var result = PlayerDataLocation.Resolve(Path.Combine(blocker, "Echoes"), blocker, user);
+        var result = PlayerDataLocation.Resolve(Path.Combine(blocker, "Echoes"), blocker, user, [user]);
 
         Assert.True(result.UsedFallback);
         Assert.Equal(Path.Combine(user, "EchoesOfTheShardveil", "PlayerData"), result.Path);
@@ -78,7 +78,7 @@ public sealed class PlayerDataLocationTests
         var user = Path.Combine(folder.Root, "user");
         var legacy = WriteLegacy(user, "old deck");
 
-        var result = PlayerDataLocation.Resolve(Path.Combine(game, "Echoes"), game, user);
+        var result = PlayerDataLocation.Resolve(Path.Combine(game, "Echoes"), game, user, [user]);
 
         Assert.Equal("old deck", File.ReadAllText(PlayerDataLocation.DeckPath(result.Path)));
         Assert.Equal("old deck", File.ReadAllText(legacy));
@@ -96,9 +96,24 @@ public sealed class PlayerDataLocationTests
         Directory.CreateDirectory(Path.GetDirectoryName(current)!);
         File.WriteAllText(current, "new deck");
 
-        PlayerDataLocation.Resolve(Path.Combine(game, "Echoes"), game, user);
+        PlayerDataLocation.Resolve(Path.Combine(game, "Echoes"), game, user, [user]);
 
         Assert.Equal("new deck", File.ReadAllText(current));
+    }
+
+    /// <summary>A deck saved in a later candidate folder is found when the first has none.</summary>
+    [Fact]
+    public void OlderDeckIsFoundInAnyCandidateFolder()
+    {
+        using var folder = new TemporaryFolder();
+        var game = Path.Combine(folder.Root, "game");
+        var user = Path.Combine(folder.Root, "user");
+        WriteLegacy(Path.Combine(folder.Root, "other"), "old deck");
+
+        var result = PlayerDataLocation.Resolve(Path.Combine(game, "Echoes"), game, user,
+            [user, Path.Combine(folder.Root, "other")]);
+
+        Assert.Equal("old deck", File.ReadAllText(PlayerDataLocation.DeckPath(result.Path)));
     }
 
     /// <summary>Writes a saved deck where older versions kept it.</summary>

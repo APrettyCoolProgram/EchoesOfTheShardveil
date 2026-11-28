@@ -26,11 +26,9 @@ public sealed class ShippedContentTests
     [Fact]
     public void OpponentCharacterFilesExist()
     {
-        var opponent = MatchSetup.Current.Opponent;
-
-        Assert.False(string.IsNullOrWhiteSpace(opponent.LoadLeader().Name));
-        Assert.True(File.Exists(AppDataJson.ResolveReference(opponent.Portrait)));
-        Assert.True(File.Exists(AppDataJson.ResolveReference(opponent.Deck)));
+        Assert.False(string.IsNullOrWhiteSpace(MatchOpponent.LoadLeader().Name));
+        Assert.True(File.Exists(AppDataJson.ResolveReference(MatchOpponent.Portrait)));
+        Assert.True(File.Exists(AppDataJson.ResolveReference(MatchOpponent.Deck)));
     }
 
     /// <summary>Both starter decks have the format's size and respect the copy limit.</summary>
