@@ -2,11 +2,16 @@
 
   <img src=".github/logo/EotS.png" alt="Repository Template">
 
+  <br>
+  <br>
+
   ![RELEASE](https://img.shields.io/badge/Version-0.0--alpha.3-teal)&nbsp;
   ![LICENSE](https://img.shields.io/badge/License-Apache-blue)&nbsp;
   ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20MacOS-lightgrey)&nbsp;
 
 </div>
+
+---
 
 Echoes of the Shardveil is an early-alpha digital collectible card game set across multiple worlds. The current desktop build supports single-player card duels against a computer opponent and a deckbuilder for assembling, saving, and playtesting decks. Dungeon crawling and visual novel elements are planned.
 
