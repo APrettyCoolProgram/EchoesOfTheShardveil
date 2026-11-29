@@ -59,6 +59,7 @@ Read this master file first, then the relevant specialist before acting. Special
 | Write tests, diagnose failures, debug | [/.github/agents/AGENT-Dotnet-CSharp-TestsAndDebugging.md](.github/agents/AGENT-Dotnet-CSharp-TestsAndDebugging.md) |
 | Whitespace, formatting and style-only work | [/.github/agents/AGENT-Dotnet-CSharp-CodeFormatting.md](.github/agents/AGENT-Dotnet-CSharp-CodeFormatting.md) |
 | Add or update C# XML comments | [/.github/agents/AGENT-Dotnet-CSharp-XmlDocumentation.md](.github/agents/AGENT-Dotnet-CSharp-XmlDocumentation.md) |
+| Worldbuilding, game bible, character lore, in-world timelines, canon | [AGENT-Worldbuilding.md](.github/agents/AGENT-Worldbuilding.md) |
 | Technical guides, manuals, non-root READMEs, operational docs | [/.github/agents/AGENT-Dotnet-CSharp-TechnicalDocumentationAndManuals.md](.github/agents/AGENT-Dotnet-CSharp-TechnicalDocumentationAndManuals.md) |
 | Create, review or update the repository-root README.md | [/.github/agents/Agent-Repository-Readme.md](.github/agents/Agent-Repository-Readme.md) |
 | Project structure and runtime diagrams | [/.github/agents/AGENT-Dotnet-CSharp-ProjectFlowcharts.md](.github/agents/AGENT-Dotnet-CSharp-ProjectFlowcharts.md) |
@@ -66,11 +67,11 @@ Read this master file first, then the relevant specialist before acting. Special
 
 For significant implementation work: plan → code → test → document as needed. Formatting is a separate pass when needed; janitorial work is not an automatic part of every task. Review-only requests never authorize edits. For pasted code edits, return the entire supplied file or the exact supplied selection, preserving its boundaries; if no edits are necessary, say so rather than repeating unchanged code. If a linked file cannot be read, disclose that limitation and work within the clearly authorized scope or request the file.
 
-The root README specialist owns only the repository-root `README.md`; use the Technical Documentation and Manuals specialist for all other documentation. For root README work, apply its shared writing standards as referenced, without expanding the edit scope.
+The root README specialist owns only the repository-root `README.md`; use the Worldbuilding specialist for lore and the Technical Documentation and Manuals specialist for other documentation. For root README work, apply its shared writing standards as referenced, without expanding the edit scope.
 
 ## MonoGame framework routing
 
-For projects using MonoGame, load the relevant general specialist for the task and [Agent-MonoGame-Core.md](.github/agents/Agent-MonoGame-Core.md) for framework-wide context. Load only the additional MonoGame modules needed for the requested work. MonoGame modules supply framework-specific rules within the selected general specialist’s scope. When multiple modules are loaded, apply each rule from its owning module; do not repeat discovery or verification solely because another module is active.
+For tasks that involve MonoGame, load the relevant general specialist for the task and [Agent-MonoGame-Core.md](.github/agents/Agent-MonoGame-Core.md) for framework-wide context. Load only the additional MonoGame modules needed for the requested work. MonoGame modules supply framework-specific rules within the selected general specialist’s scope. When multiple modules are loaded, apply each rule from its owning module; do not repeat discovery or verification solely because another module is active.
 
 | MonoGame concern | Specialist |
 | --- | --- |
