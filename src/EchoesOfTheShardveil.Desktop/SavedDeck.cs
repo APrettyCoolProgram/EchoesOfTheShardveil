@@ -1,5 +1,5 @@
-// 261127_code
-// 261127_documentation
+// 261129_code
+// 261129_documentation
 
 using System.Text.Json;
 using EchoesOfTheShardveil.Core;
@@ -13,6 +13,12 @@ internal sealed class SavedDeck
     {
         WriteIndented = true,
     };
+
+    /// <summary>The name the first card set had before it became Biollante. Saved decks may still use it.</summary>
+    private const string PreviousSetName = "Alpha";
+
+    /// <summary>The current name of the first card set, which replaces <see cref="PreviousSetName"/> in older saves.</summary>
+    private const string CurrentSetName = "Biollante";
 
     /// <summary>The full path to the player's save file.</summary>
     private readonly string path;
@@ -102,8 +108,10 @@ internal sealed class SavedDeck
         {
             throw new InvalidDataException("The saved deck is missing its card list.");
         }
-        foreach (var entry in entries)
+        foreach (var saved in entries)
         {
+            // Decks saved before the rename name the set "Alpha".
+            var entry = saved is not null && saved.Set == PreviousSetName ? saved with { Set = CurrentSetName } : saved;
             if (entry is null || !pool.TryGetValue((entry.Set, entry.Id), out var card) ||
                 !seen.Add((entry.Set, entry.Id)) || entry.Copies < 1 || entry.Copies > format.CopyLimitFor(card) ||
                 entry.Copies > format.DeckSize - cards.Count)

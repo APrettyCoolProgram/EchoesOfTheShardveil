@@ -1,5 +1,5 @@
-// 261128_code
-// 261128_documentation
+// 261129_code
+// 261129_documentation
 
 using EchoesOfTheShardveil.Core;
 
@@ -31,7 +31,10 @@ internal static class PlayerDataLocation
     private const string DecksFolderName = "Decks";
 
     /// <summary>The file name of the single-player saved deck.</summary>
-    private const string DeckFileName = "AlphaSinglePlayer" + StarterDeckLoader.Extension;
+    private const string DeckFileName = "BiollanteSinglePlayer" + StarterDeckLoader.Extension;
+
+    /// <summary>The file name the saved deck had before the Biollante rename, with the current extension.</summary>
+    private const string PreviousDeckFileName = "AlphaSinglePlayer" + StarterDeckLoader.Extension;
 
     /// <summary>The file name older builds gave the single-player saved deck. Its content is the same.</summary>
     private const string OlderDeckFileName = "AlphaSinglePlayer.json";
@@ -65,9 +68,10 @@ internal static class PlayerDataLocation
         var folder = IsWritable(beside)
             ? new PlayerDataFolder(beside, UsedFallback: false)
             : new PlayerDataFolder(Path.Combine(userDataRoot, UserFolderName, FolderName), UsedFallback: true);
-        // A deck with the old .json name already in PlayerData comes first, then the older user folders.
+        // A deck in PlayerData comes first (the pre-Biollante .eotsdeck name, then the old .json name), then the older user folders.
         var legacy = legacyRoots.Select(root => Path.Combine(root, UserFolderName, DecksFolderName, OlderDeckFileName))
             .Prepend(Path.Combine(folder.Path, DecksFolderName, OlderDeckFileName))
+            .Prepend(Path.Combine(folder.Path, DecksFolderName, PreviousDeckFileName))
             .FirstOrDefault(File.Exists);
         if (legacy is not null)
         {

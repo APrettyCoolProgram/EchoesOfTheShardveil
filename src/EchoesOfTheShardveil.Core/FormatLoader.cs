@@ -1,5 +1,5 @@
-// 261128_code
-// 261128_documentation
+// 261129_code
+// 261129_documentation
 
 namespace EchoesOfTheShardveil.Core;
 
@@ -10,7 +10,7 @@ public static class FormatLoader
     public const string Extension = ".eotsr";
 
     /// <summary>Reads and validates a duel format.</summary>
-    /// <param name="reference">The AppData-relative path of the format file, such as <c>Rule/AlphaFormat.eotsr</c>.</param>
+    /// <param name="reference">The AppData-relative path of the format file, such as <c>Rule/BiollanteFormat.eotsr</c>.</param>
     /// <returns>The validated duel format.</returns>
     /// <exception cref="InvalidDataException">
     /// The reference does not end in <c>.eotsr</c>, or the reference or file content is invalid, or a limit is out of range.

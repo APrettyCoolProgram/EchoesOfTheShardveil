@@ -1,5 +1,5 @@
-// 261127_code
-// 261127_documentation
+// 261129_code
+// 261129_documentation
 
 using EchoesOfTheShardveil.Core;
 
@@ -139,7 +139,7 @@ internal sealed class BoardTutorial
     /// <param name="ShowPrompt">Whether to ask before opening the first lesson.</param>
     /// <param name="Prompt">The opening prompt text, or null for the default wording.</param>
     private sealed record TutorialData(TutorialPageData[] Pages, string? ExampleCardId = null,
-        string ExampleCardSet = "Alpha", bool ShowPrompt = true, TutorialPrompt? Prompt = null);
+        string ExampleCardSet = "Biollante", bool ShowPrompt = true, TutorialPrompt? Prompt = null);
 
     /// <summary>One lesson as stored in AppData.</summary>
     /// <param name="Title">The heading.</param>

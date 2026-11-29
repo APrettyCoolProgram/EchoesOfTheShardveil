@@ -1,5 +1,5 @@
-// 261128_code
-// 261128_documentation
+// 261129_code
+// 261129_documentation
 
 using EchoesOfTheShardveil.Desktop;
 
@@ -101,6 +101,25 @@ public sealed class PlayerDataLocationTests
         Assert.EndsWith(".eotsdeck", current, StringComparison.Ordinal);
         Assert.Equal("json name deck", File.ReadAllText(current));
         Assert.Equal("json name deck", File.ReadAllText(older));
+    }
+
+    /// <summary>A deck saved under the pre-Biollante .eotsdeck name is copied to the current name and the original is kept.</summary>
+    [Fact]
+    public void PreviousEotsdeckNameInPlayerDataIsCopiedToTheNewName()
+    {
+        using var folder = new TemporaryFolder();
+        var game = Path.Combine(folder.Root, "game");
+        var user = Path.Combine(folder.Root, "user");
+        var previous = Path.Combine(game, "PlayerData", "Decks", "AlphaSinglePlayer.eotsdeck");
+        Directory.CreateDirectory(Path.GetDirectoryName(previous)!);
+        File.WriteAllText(previous, "alpha name deck");
+
+        var result = PlayerDataLocation.Resolve(Path.Combine(game, "Echoes"), game, user, [user]);
+
+        var current = PlayerDataLocation.DeckPath(result.Path);
+        Assert.EndsWith("BiollanteSinglePlayer.eotsdeck", current, StringComparison.Ordinal);
+        Assert.Equal("alpha name deck", File.ReadAllText(current));
+        Assert.Equal("alpha name deck", File.ReadAllText(previous));
     }
 
     /// <summary>A deck already in PlayerData is never replaced by an older one.</summary>

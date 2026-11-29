@@ -1,5 +1,5 @@
-// 261128_code
-// 261128_documentation
+// 261129_code
+// 261129_documentation
 
 using EchoesOfTheShardveil.Core;
 
@@ -17,8 +17,8 @@ public sealed class LoadErrorTests
     [InlineData("Deck/../../secret.json")]
     [InlineData("/rooted.json")]
     [InlineData("C:/rooted.json")]
-    [InlineData("Deck\\StarterDeck-Alpha.eotsdeck")]
-    [InlineData("Deck//StarterDeck-Alpha.eotsdeck")]
+    [InlineData("Deck\\StarterDeck-Biollante.eotsdeck")]
+    [InlineData("Deck//StarterDeck-Biollante.eotsdeck")]
     public void UnsafeReferencesAreRejected(string reference) =>
         Assert.Throws<InvalidDataException>(() => AppDataJson.ResolveReference(reference));
 
@@ -79,5 +79,5 @@ public sealed class LoadErrorTests
     /// <summary>A set name cannot be a path.</summary>
     [Fact]
     public void CardSetNameCannotBeAPath() =>
-        Assert.Throws<InvalidDataException>(() => CardSet.Load("../Alpha"));
+        Assert.Throws<InvalidDataException>(() => CardSet.Load("../Biollante"));
 }

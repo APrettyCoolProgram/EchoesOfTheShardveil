@@ -1,5 +1,5 @@
-// 261127_code
-// 261127_documentation
+// 261129_code
+// 261129_documentation
 
 using EchoesOfTheShardveil.Core;
 
@@ -29,7 +29,7 @@ internal sealed record MatchSetup(string Format, MatchSide Player, MatchOpponent
     /// <returns>The matchup configuration.</returns>
     private static MatchSetup Load()
     {
-        var path = AppDataJson.PathFor("Battle", "Alpha", "Rats.eotsb");
+        var path = AppDataJson.PathFor("Battle", "Biollante", "Rats.eotsb");
         var setup = AppDataJson.Load<MatchSetup>(path);
         if (string.IsNullOrWhiteSpace(setup.Format) ||
             setup.Player is not { IsComplete: true } ||

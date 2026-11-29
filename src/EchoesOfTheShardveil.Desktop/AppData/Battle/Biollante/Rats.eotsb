@@ -1,8 +1,8 @@
 {
-  "format": "Rule/AlphaFormat.eotsr",
+  "format": "Rule/BiollanteFormat.eotsr",
   "tutorial": "Tutorial/HowToPlay.eotst",
   "player": {
-    "deck": "Deck/StarterDeck-Alpha.eotsdeck",
+    "deck": "Deck/StarterDeck-Biollante.eotsdeck",
     "character": "Character/Hero/Knight/Knight.eotsci",
     "portrait": "embedded:Board-Hero-Knight.png"
   },

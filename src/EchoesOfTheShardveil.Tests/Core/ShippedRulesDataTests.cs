@@ -1,5 +1,5 @@
-// 261128_code
-// 261128_documentation
+// 261129_code
+// 261129_documentation
 
 using System.Numerics;
 using EchoesOfTheShardveil.Core;
@@ -9,7 +9,7 @@ namespace EchoesOfTheShardveil.Tests.Core;
 /// <summary>Checks that the rules data shipped with Core loads without the desktop app.</summary>
 public sealed class ShippedRulesDataTests
 {
-    private const string FormatReference = "Rule/AlphaFormat.eotsr";
+    private const string FormatReference = "Rule/BiollanteFormat.eotsr";
 
     /// <summary>The shipped format loads and describes a playable duel.</summary>
     [Fact]
@@ -24,7 +24,7 @@ public sealed class ShippedRulesDataTests
     /// <summary>Both shipped starter decks are legal in the shipped format.</summary>
     /// <param name="file">The deck recipe.</param>
     [Theory]
-    [InlineData("Deck/StarterDeck-Alpha.eotsdeck")]
+    [InlineData("Deck/StarterDeck-Biollante.eotsdeck")]
     [InlineData("Deck/Rat.eotsdeck")]
     public void ShippedStarterDeckIsLegal(string file)
     {
@@ -41,7 +41,7 @@ public sealed class ShippedRulesDataTests
     /// <summary>A format file must use the .eotsr extension.</summary>
     [Fact]
     public void FormatFileNeedsTheRuleExtension() =>
-        Assert.Throws<InvalidDataException>(() => FormatLoader.Load("Rule/AlphaFormat.json"));
+        Assert.Throws<InvalidDataException>(() => FormatLoader.Load("Rule/BiollanteFormat.json"));
 
     /// <summary>A deck file must use the .eotsdeck extension.</summary>
     [Fact]
@@ -56,7 +56,7 @@ public sealed class ShippedRulesDataTests
         var text = new RulesText(FormatLoader.Load(FormatReference));
         text.LoadCatalogs();
 
-        Assert.All(CardSet.Load("Alpha").Values, card =>
+        Assert.All(CardSet.Load("Biollante").Values, card =>
         {
             var rules = text.Describe(card).ToArray();
             var summary = text.Summarize(card);
@@ -68,7 +68,7 @@ public sealed class ShippedRulesDataTests
     }
 
     /// <summary>
-    /// Alpha cards keep the format's copy limit, so the deckbuilder can add back a removed card, and only the Rat
+    /// Biollante cards keep the format's copy limit, so the deckbuilder can add back a removed card, and only the Rat
     /// has its own limit.
     /// </summary>
     [Fact]
@@ -76,7 +76,7 @@ public sealed class ShippedRulesDataTests
     {
         var format = FormatLoader.Load(FormatReference);
 
-        Assert.All(CardSet.Load("Alpha").Values, card => Assert.Equal(format.MaxCopiesPerName, format.CopyLimitFor(card)));
+        Assert.All(CardSet.Load("Biollante").Values, card => Assert.Equal(format.MaxCopiesPerName, format.CopyLimitFor(card)));
         Assert.Equal(format.DeckSize, format.CopyLimitFor(CardSet.Load("Rat")["rat"]));
     }
 }

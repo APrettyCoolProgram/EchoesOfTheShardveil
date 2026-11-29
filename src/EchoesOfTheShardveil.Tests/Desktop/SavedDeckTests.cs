@@ -1,5 +1,5 @@
-// 261128_code
-// 261128_documentation
+// 261129_code
+// 261129_documentation
 
 using EchoesOfTheShardveil.Core;
 using EchoesOfTheShardveil.Desktop;
@@ -29,8 +29,8 @@ public sealed class SavedDeckTests
     [InlineData("""{ "cards": null }""")]
     [InlineData("""{ "cards": [] }""")]
     [InlineData("""{ "cards": [ null ] }""")]
-    [InlineData("""{ "cards": [ { "set": "Alpha", "id": "no-such-card", "copies": 1 } ] }""")]
-    [InlineData("""{ "cards": [ { "set": "Alpha", "id": "ember-pup", "copies": 99 } ] }""")]
+    [InlineData("""{ "cards": [ { "set": "Biollante", "id": "no-such-card", "copies": 1 } ] }""")]
+    [InlineData("""{ "cards": [ { "set": "Biollante", "id": "ember-pup", "copies": 99 } ] }""")]
     public void BadSaveFallsBackToTheStarter(string content)
     {
         using var folder = new TemporaryFolder();
@@ -71,6 +71,22 @@ public sealed class SavedDeckTests
 
         Assert.False(File.Exists(path));
         Assert.Equal(StarterDecks.Create(), saved.ActiveDeck);
+    }
+
+    /// <summary>A deck saved before the rename, which names the set "Alpha", still loads as the Biollante set.</summary>
+    [Fact]
+    public void DeckSavedWithThePreviousSetNameStillLoads()
+    {
+        using var folder = new TemporaryFolder();
+        var cards = Entries(StarterDecks.Create())
+            .Select(entry => $$"""{ "set": "Alpha", "id": "{{entry.Card.Id}}", "copies": {{entry.Copies}} }""");
+        var path = folder.Write("deck.eotsdeck", $$"""{ "cards": [ {{string.Join(", ", cards)}} ] }""");
+
+        var saved = new SavedDeck(path);
+
+        Assert.False(saved.UsedStarterFallback);
+        Assert.Equal(StarterDecks.Create().Count, saved.ActiveDeck.Count);
+        Assert.Equal(StarterDecks.Create().OrderBy(card => card.Id), saved.ActiveDeck.OrderBy(card => card.Id));
     }
 
     /// <summary>Groups a deck into the entries the deckbuilder saves.</summary>

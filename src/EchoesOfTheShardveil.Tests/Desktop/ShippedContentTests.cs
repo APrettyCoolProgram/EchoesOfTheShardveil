@@ -1,5 +1,5 @@
-// 261128_code
-// 261128_documentation
+// 261129_code
+// 261129_documentation
 
 using System.Numerics;
 using EchoesOfTheShardveil.Core;
@@ -63,7 +63,7 @@ public sealed class ShippedContentTests
     {
         CardRulesText.LoadCatalogs();
 
-        Assert.All(CardSet.Load("Alpha").Values, card =>
+        Assert.All(CardSet.Load("Biollante").Values, card =>
         {
             var rules = CardRulesText.Describe(card).ToArray();
             var summary = CardRulesText.Summarize(card);
