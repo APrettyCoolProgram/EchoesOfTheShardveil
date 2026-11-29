@@ -15,7 +15,7 @@ The city is home to extraordinary individuals who use their abilities for good, 
 
 At the forefront of this ongoing struggle are Lady Light and her superhero organization, The Hammers of Justice, who defend Beacon City's citizens against the criminal activities of Machete, a notorious group of supervillains.
 
-# Geography & Environment
+## Geography & Environment
 
 Beacon City is an expansive urban environment characterized by dense development, extensive infrastructure, and a seemingly endless collection of neighborhoods, commercial districts, and residential areas.
 
@@ -23,25 +23,25 @@ Its geography is dominated by skyscrapers, sprawling city blocks, busy roads, an
 
 Among its notable environmental features are:
 
-# Downtown
+### Downtown
 
 The central metropolitan district, characterized by towering skyscrapers, corporate buildings, commercial centers, and heavy traffic.
 
 **Downtown** represents the economic and administrative heart of Beacon City.
 
-# Residential Districts
+### Residential Districts
 
 Vast areas of the city are dedicated to residential living, ranging from dense apartment complexes and high-rise buildings to suburban neighborhoods.
 
 These districts are home to much of Beacon City's enormous population and reflect the city's cultural diversity.
 
-# Commercial & Industrial Districts
+### Commercial & Industrial Districts
 
 Beacon City contains extensive commercial and industrial areas, supporting its businesses, manufacturing, transportation, and trade.
 
 These districts also provide opportunities for criminal activity, supervillain operations, and confrontations between extraordinary individuals.
 
-# Urban Infrastructure
+### Urban Infrastructure
 
 The city's roads, highways, public transportation systems, bridges, and utilities form an enormous network connecting its various districts.
 
@@ -49,7 +49,7 @@ Traffic congestion and the sheer scale of the metropolitan area are defining cha
 
 Further details regarding specific neighborhoods and locations remain to be documented.
 
-# Society & Government
+## Society & Government
 
 Beacon City is a densely populated metropolitan society with an extraordinary diversity of cultures, nationalities, and communities.
 
@@ -61,7 +61,7 @@ Corruption affects many aspects of city life, creating an environment where conv
 
 The existence of superheroes and supervillains has further complicated the city's social and political landscape.
 
-# Inhabitants & Notable Figures
+## Inhabitants & Notable Figures
 
 Beacon City is home to almost 10 million people, including ordinary citizens, criminals, superheroes, and supervillains.
 
@@ -69,7 +69,7 @@ Its inhabitants represent a wide variety of nationalities, cultures, occupations
 
 Among its most notable figures and organizations are:
 
-# Lady Light
+### Lady Light
 
 A champion of good and one of Beacon City's most prominent superheroes.
 
@@ -79,7 +79,7 @@ She represents one of the city's most important forces for good and stands at th
 
 Her origins, abilities, and personal history remain to be documented.
 
-## The Hammers of Justice
+### The Hammers of Justice
 
 A loose group of superheroes led by Lady Light.
 
@@ -89,17 +89,17 @@ Rather than necessarily functioning as a formal organization with a rigid hierar
 
 Its membership, individual members, and organizational structure remain to be documented.
 
-## Machete
+### Machete
 
 A group of supervillains whose primary goal is to cause chaos and havoc throughout Beacon City.
 
-##Machete## represents one of the greatest threats to the city's safety and stability. Its members use their extraordinary abilities to spread destruction, fear, and suffering among the population.
+**Machete** represents one of the greatest threats to the city's safety and stability. Its members use their extraordinary abilities to spread destruction, fear, and suffering among the population.
 
 The organization stands in direct opposition to Lady Light and The Hammers of Justice.
 
 Its full membership and leadership have yet to be established. Plaguebringer is currently its only documented member.
 
-## Plaguebringer
+### Plaguebringer
 
 A member of Machete who has been particularly active lately.
 
@@ -141,7 +141,8 @@ The following locations are currently undocumented or awaiting further developme
 - Locations associated with Machete.
 - Areas affected by Plaguebringer's recent activities.
 - Other notable landmarks and metropolitan locations.
-- Unresolved Questions
+
+## Unresolved Questions
 
 The following aspects of Beacon City have yet to be established:
 

@@ -122,7 +122,8 @@ The following locations are currently undocumented or awaiting further developme
 - Rural villages and farming hamlets.
 - Locations associated with Sir Rodrick.
 - Locations associated with Abbazagorath.
-- Unresolved Questions
+
+## Unresolved Questions
 
 The following aspects of the Kingdom of Cravenwest have yet to be established:
 

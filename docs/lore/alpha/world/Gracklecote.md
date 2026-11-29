@@ -57,32 +57,6 @@ Its inhabitants are divided between the relatively safe settlements and the vari
 
 The monster clans have traditionally maintained their own identities, territories, and interests. However, much of this has changed under the influence of Dronningen, Queen of Werewolves.
 
-## Dronningen, Queen of Werewolves
-
-**Dronningen** is a powerful werewolf and the leader of a growing alliance of monster clans.
-
-Through her leadership, she has united most of Gracklecote's monster clans under a common cause: covering the entire land in The Darkness.
-
-Her ambitions extend beyond simply expanding the territory controlled by monsters. She intends to eliminate the division between the illuminated settlements and The Darkness, ensuring that the entire land becomes the domain of her monstrous followers.
-
-Human settlements are an obstacle to this ambition, and Dronningen is willing to sacrifice them to achieve her goals.
-
-Her origins, motivations, and precise methods of maintaining control over the monster clans remain to be documented.
-
-## Count Vorhees
-
-An ancient vampire lord who has lived for thousands of millennia.
-
-**Vorhees** is an intensely serious and formidable figure, every bit as monstrous as the other creatures that inhabit The Darkness. However, his relationship with humanity is considerably more complicated.
-
-Centuries ago, Vorhees fell in love with a human woman from a local village. Through this relationship, he was reminded of humanity and developed an attachment to the people he might otherwise have regarded as prey.
-
-Since then, he has dedicated himself to defending human settlements against the monsters that threaten them.
-
-Although he remains a creature of The Darkness, Vorhees has become one of humanity's most unlikely protectors.
-
-He is accompanied by his loyal Golden Retriever, Jeffery.
-
 ## Inhabitants & Notable Figures
 
 Gracklecote is inhabited by humans, monsters, and other creatures adapted to its unusual environment.
@@ -101,11 +75,11 @@ The ruler of the werewolves and the driving force behind the growing unity of Gr
 
 Her ultimate ambition is to cover all of Gracklecote in The Darkness, even if doing so requires the destruction or sacrifice of the human settlements that remain illuminated.
 
-She represents the greatest known threat to the continued existence of Gracklecote's established human communities.
+She represents the greatest known threat to the continued existence of Gracklecote's established human communities. Her origins, motivations, and methods of maintaining control remain open.
 
 ## Count Vorhees
 
-An ancient vampire lord who has become an unlikely defender of humanity.
+An ancient vampire lord who has lived for thousands of millennia. He has become an unlikely defender of humanity.
 
 Despite being as monstrous as the creatures he opposes, **Vorhees** has spent centuries protecting human settlements from the dangers lurking in The Darkness.
 
@@ -172,7 +146,8 @@ The following locations are currently undocumented or awaiting further developme
 - Count Vorhees's residence or stronghold.
 - The village where Vorhees fell in love with a human woman.
 - Areas of particular significance to the monster alliance.
-- Unresolved Questions
+
+## Unresolved Questions
 
 The following aspects of Gracklecote have yet to be established:
 

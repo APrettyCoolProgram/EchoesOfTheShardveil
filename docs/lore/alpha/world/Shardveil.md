@@ -107,9 +107,9 @@ The Shardveil may never be fully understood.
 
 The following worlds are currently known to exist within the shared dimension:
 
-[The Necroforest](./Necroforest.md)
-[The Kingdom of Cravenwest](./KingdomOfCravenwest.md)
-[Gracklecote](./Gracklecote.md)
-[Beacon City](./BeaconCity.md)
+- [The Necroforest](./Necroforest.md)
+- [The Kingdom of Cravenwest](./KingdomOfCravenwest.md)
+- [Gracklecote](./Gracklecote.md)
+- [Beacon City](./BeaconCity.md)
 
 The known worlds represent only the currently documented connections. The existence of additional worlds and timelines remains possible.

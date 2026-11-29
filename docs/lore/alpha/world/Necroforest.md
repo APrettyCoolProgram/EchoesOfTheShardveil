@@ -101,12 +101,13 @@ The following locations are currently undocumented or awaiting further developme
 - The deeper reaches of the forest.
 - Locations associated with Shegobeth.
 - Locations associated with Mordenhalden.
-- Unresolved Questions
+
+## Unresolved Questions
 
 The following aspects of the Necroforest have yet to be established:
 
 - What is the origin of the Necroforest?
-= Why did the Lich Queen choose the forest as her home?
+- Why did the Lich Queen choose the forest as her home?
 - What is the Lich Queen's ultimate ambition?
 - How has the Lich Queen influenced the forest over the centuries?
 - What exactly caused Shegobeth to abandon Mordenhalden?

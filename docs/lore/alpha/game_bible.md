@@ -18,14 +18,14 @@ Melancholic, high-stakes, and campy. The aesthetic blends the beauty of multi-wo
 
 ## World Index
 
-- [The Shardveil](docs/lore/alpha/world/Shardveil.md)
+- [The Shardveil](world/Shardveil.md)
 
-When the Shardveil first appeared, it opened dimentional portals to the following worlds:
+The following worlds are currently known to be connected through the Shardveil:
 
-- [The Necroforest](docs/lore/alpha/world/Necroforest.md)
-- [The Kingdom of Cravenwest](docs/lore/alpha/world/KingdomOfCravenwest.md)
-- [Gracklecote](docs/lore/alpha/world/Gracklecote.md)
-- [Beacon City](docs/lore/alpha/world/BeaconCity.md)
+- [The Necroforest](world/Necroforest.md)
+- [The Kingdom of Cravenwest](world/KingdomOfCravenwest.md)
+- [Gracklecote](world/Gracklecote.md)
+- [Beacon City](world/BeaconCity.md)
 
 As the Shardveil is unstable in nature, it is unknown if other worlds will appear.
 
@@ -41,5 +41,11 @@ As the Shardveil is unstable in nature, it is unknown if other worlds will appea
 
 ## Open Decisions
 
-- **The Catalyst:** The exact event that caused the initial collision is currently *Open*.
-- **Fate of the Firstborn:** Currently *Proposed* (see: [Canon Decision Log](#)).
+- **The Catalyst:** The cause of the Fracture remains open. Its observable effects unfolded over a generation.
+- **Fate of the Firstborn:** Proposed. The outcome is still open.
+
+## Continuity Questions
+
+- **Shegobeth.** The Necroforest entry describes Mordenhalden’s former apprentice. The shipped biography uses the name Shagobeth and describes a former king. Confirm the spelling and whether the royal history belongs to the same character. [Necroforest](world/Necroforest.md#shegobeth-the-forsaken) · [Shipped biography](../../../src/EchoesOfTheShardveil.Desktop/AppData/Character/Villain/Shagobeth/Shagobeth.eotsci)
+- **Sir Rodrick.** The Cravenwest entry uses Rodrick, and the shipped character entry uses Roderick. Confirm the canonical spelling. [Cravenwest](world/KingdomOfCravenwest.md#sir-rodrick-the-fearless) · [Shipped biography](../../../src/EchoesOfTheShardveil.Desktop/AppData/Character/Hero/SirRoderick/SirRoderick.eotsci)
+- **Beacon City and Meridian.** The world entry places Lady Light and Plaguebringer in Beacon City. Both shipped biographies refer to Meridian. Confirm how the two names relate and which parts of the biographies carry forward. [Beacon City](world/BeaconCity.md) · [Lady Light](../../../src/EchoesOfTheShardveil.Desktop/AppData/Character/Hero/LadyLight/LadyLight.eotsci) · [Plaguebringer](../../../src/EchoesOfTheShardveil.Desktop/AppData/Character/Villain/Plaguebringer/Plaguebringer.eotsci)
