@@ -59,7 +59,7 @@ Read this master file first, then the relevant specialist before acting. Special
 | Write tests, diagnose failures, debug | [/.github/agents/AGENT-Dotnet-CSharp-TestsAndDebugging.md](.github/agents/AGENT-Dotnet-CSharp-TestsAndDebugging.md) |
 | Whitespace, formatting and style-only work | [/.github/agents/AGENT-Dotnet-CSharp-CodeFormatting.md](.github/agents/AGENT-Dotnet-CSharp-CodeFormatting.md) |
 | Add or update C# XML comments | [/.github/agents/AGENT-Dotnet-CSharp-XmlDocumentation.md](.github/agents/AGENT-Dotnet-CSharp-XmlDocumentation.md) |
-| Worldbuilding, game bible, character lore, in-world timelines, canon | [AGENT-Worldbuilding.md](.github/agents/AGENT-Worldbuilding.md) |
+| Worldbuilding, game bible, character lore, in-world timelines, canon | [AGENT-EotS-Worldbuilding.md](.github/agents/AGENT-EotS-Worldbuilding.md) |
 | Technical guides, manuals, non-root READMEs, operational docs | [/.github/agents/AGENT-Dotnet-CSharp-TechnicalDocumentationAndManuals.md](.github/agents/AGENT-Dotnet-CSharp-TechnicalDocumentationAndManuals.md) |
 | Create, review or update the repository-root README.md | [/.github/agents/Agent-Repository-Readme.md](.github/agents/Agent-Repository-Readme.md) |
 | Project structure and runtime diagrams | [/.github/agents/AGENT-Dotnet-CSharp-ProjectFlowcharts.md](.github/agents/AGENT-Dotnet-CSharp-ProjectFlowcharts.md) |
