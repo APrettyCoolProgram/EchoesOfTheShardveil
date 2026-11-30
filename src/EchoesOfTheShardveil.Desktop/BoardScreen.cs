@@ -149,7 +149,7 @@ internal sealed class BoardScreen : IScreen
         return resource;
     }
 
-    /// <summary>Loads a portrait and frames it in a circle.</summary>
+    /// <summary>Loads a portrait and crops it to a circle, with no border.</summary>
     /// <param name="device">The graphics device.</param>
     /// <param name="reference">The AppData image path or embedded resource reference.</param>
     /// <returns>A texture the caller must dispose.</returns>
@@ -162,7 +162,7 @@ internal sealed class BoardScreen : IScreen
         {
             throw new InvalidDataException($"The portrait '{reference}' must be square.");
         }
-        return CircleTexture.FramePortrait(portrait, BoardUI.HeroPortraitSize, borderWidth: 2);
+        return CircleTexture.FramePortrait(portrait, BoardUI.HeroPortraitSize, borderWidth: 0);
     }
 
     /// <summary>Loads artwork referenced by the matchup from AppData or embedded content.</summary>

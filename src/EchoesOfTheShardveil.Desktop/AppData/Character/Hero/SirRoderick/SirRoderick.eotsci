@@ -1,5 +1,6 @@
 {
   "name": "Sir Rodrick",
+  "playmat": "embedded:Board-Hero-Playmat.jpg",
   "description": "Known as the Fearless, Sir Rodrick stands between the Kingdom of Cravenwest and the ancient dragon Abbazagorath.",
   "biography": "Rodrick was born a peasant and served as a squire in his youth. He earned his knighthood through years of service and became so close to King Earle Cravenwest that the king regards him almost as a son.\n\nFrom the summit of Mount Abbazagorath, an ancient dragon threatens the kingdom. Rodrick is prepared to stand between the dragon and the people of Cravenwest."
 }

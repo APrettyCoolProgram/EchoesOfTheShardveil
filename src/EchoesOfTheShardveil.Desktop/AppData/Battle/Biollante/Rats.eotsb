@@ -3,8 +3,8 @@
   "tutorial": "Tutorial/HowToPlay.eotst",
   "player": {
     "deck": "Deck/StarterDeck-Biollante.eotsdeck",
-    "character": "Character/Hero/Knight/Knight.eotsci",
-    "portrait": "embedded:Board-Hero-Knight.png"
+    "character": "Character/Hero/SirRoderick/SirRoderick.eotsci",
+    "portrait": "Character/Hero/SirRoderick/SirRoderick.eotscp"
   },
   "opponent": {
     "profile": "Opponent/Rat.eotso"
