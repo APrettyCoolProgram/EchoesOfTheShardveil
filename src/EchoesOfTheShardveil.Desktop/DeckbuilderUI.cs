@@ -90,6 +90,10 @@ internal sealed class DeckbuilderUI : IScreen
         {
             status = "Saved deck unavailable. Using starter deck.";
         }
+        else if (savedDeck.Notice is { } notice)
+        {
+            status = notice;
+        }
         appliedCopies = (int[])draftCopies.Clone();
     }
 
@@ -459,7 +463,7 @@ internal sealed class DeckbuilderUI : IScreen
                 sameName += draftCopies[other];
             }
         }
-        return count < MatchFormats.Active.DeckSize && sameName < MatchFormats.Active.MaxCopiesPerName;
+        return count < MatchFormats.Active.DeckSize && sameName < MatchFormats.Active.CopyLimitFor(collectionCards[index].Card);
     }
 
     /// <summary>Replaces the draft with the given deck and refreshes the collection.</summary>

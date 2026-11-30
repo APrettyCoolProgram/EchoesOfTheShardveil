@@ -1,6 +1,8 @@
 // 261127_code
 // 261127_documentation
 
+using EchoesOfTheShardveil.Core;
+
 namespace EchoesOfTheShardveil.Desktop;
 
 /// <summary>Help text for the board's badges and card counters.</summary>
@@ -23,7 +25,7 @@ internal sealed record BoardHelp(Tooltip Health, Tooltip Well, Tooltip OpponentH
     /// <returns>The validated tooltips.</returns>
     private static BoardHelp Load()
     {
-        var path = AppDataJson.PathFor("Rule", "BoardHelp.json");
+        var path = AppDataJson.PathFor("Rule", "BoardHelp.eotsr");
         var help = AppDataJson.Load<BoardHelp>(path);
         var formatText = new FormatText(MatchFormats.Active);
         Tooltip Resolve(Tooltip tooltip)

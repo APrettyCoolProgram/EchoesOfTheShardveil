@@ -8,7 +8,7 @@ Use this file to coordinate specialist agents for .NET and C# repositories. Thes
 
 These rules are specific to this repository. Where they conflict with a generic specialist, these win.
 
-**Project.** A digital CCG (card duels, dungeon crawling, visual novel elements) across multiple worlds. Today (0.0-alpha.02) only single-player duels against a computer opponent exist. Stack: C# 15 on .NET 11 (SDK pinned in `src/global.json`), MonoGame DesktopGL, xUnit v3 on Microsoft.Testing.Platform. Solution: `src/EchoesOfTheShardveil.slnx` with `Core` (rules engine, no UI, deterministic), `Desktop` (MonoGame app, screens, data loading) and `Tests`.
+**Project.** A digital CCG (card duels, dungeon crawling, visual novel elements) across multiple worlds. Today (0.0-biollante.03) only single-player duels against a computer opponent exist. Stack: C# 15 on .NET 11 (SDK pinned in `src/global.json`), MonoGame DesktopGL, xUnit v3 on Microsoft.Testing.Platform. Solution: `src/EchoesOfTheShardveil.slnx` with `Core` (rules engine, rules data and its loaders, no UI, deterministic), `Desktop` (MonoGame app, screens, data loading) and `Tests`.
 
 **Machines.** The owner works on macOS ("PendolaPass", osx-arm64) and Windows 11 ("Speranza", win-x64). Everything must work on both: use `Path.Combine`, never hardcode separators or drive letters, give both bash and PowerShell/cmd versions of scripts, and watch file-name case and line endings.
 
@@ -24,8 +24,10 @@ There is no CI. Run build and test before calling a change done, and say so if y
 
 **Git.** Work on `development`; `main` is updated from it only when the owner releases. Branches such as `0.0-alpha.02` are historical snapshots: never commit to them. Open PRs against `development`. Commit messages: a short imperative subject with no prefix, then a body explaining what and why. Never push to `main` or rewrite history without asking.
 
+**File conventions.** Every deck file, shipped starter decks and saved player decks alike, uses the `.eotsdeck` extension (JSON content), not `.json`. Every rule file in `Rule/` (format, keywords, abilities, board help) uses `.eotsr`. Other game files follow the same idea: `.eotsset` for card sets, `.eotsb` for a battle setup (`Battle/<Name>/<Battle>.battle`), `.eotst` for the how-to-play walkthrough, `.eotso` for opponent gameplay data, `.eotsci` for character info (name, biography, playmat), and `.eotscp`, `.eotscf` and `.eotscs` for character images.
+
 **Where things live.**
-- Game data is in `src/EchoesOfTheShardveil.Desktop/AppData/`: cards (`Set/Alpha/Alpha.cards`), decks, match setup, opponents, rules and keywords (`Rule/`), tutorial text and character art. Rules and cards are data-driven, so check the data before changing code. Game text belongs in these data files, not in code.
+- Game data ships in one deployed `AppData/` folder but lives in two projects. Rules data is in `src/EchoesOfTheShardveil.Core/AppData/`: cards (`Set/Biollante.eotsset`), starter decks (`Deck/`), and format rules, keywords and abilities (`Rule/BiollanteFormat.eotsr`, `Keyword.eotsr`, `Ability.eotsr`). Presentation data is in `src/EchoesOfTheShardveil.Desktop/AppData/`: match setup (`Battle/`), opponent profile (`Opponent/`), board help (`Rule/BoardHelp.eotsr`), tutorial text and character art. Rules and cards are data-driven, so check the data before changing code. Game text belongs in these data files, not in code. The loaders for the rules data (`AppDataJson`, `CardSet`, `FormatLoader`, `StarterDeckLoader`, `RulesText`) are in Core, so the engine and its tests do not depend on the MonoGame app.
 - `docs/making-of/alpha-02/` explains the implemented gameplay, architecture, UI, art and audio, and known gaps. Read it before substantial changes.
 - Do not read or reference anything in `.github/development/` unless the owner asks. Ignore `.github/archive/` entirely.
 - Most other `docs/*.md` files are unfilled templates. Update the relevant one when a change affects it.
@@ -38,9 +40,9 @@ There is no CI. Run build and test before calling a change done, and say so if y
 - **Performance:** no allocations in `Update` or `Draw`, and dispose resources in reverse order of creation.
 
 **Ask before changing.**
-- The saved-deck format (`%LocalAppData%/EchoesOfTheShardveil/Decks/AlphaSinglePlayer.json`), since changes can break existing saves.
-- Card, balance and rules data (`Alpha.cards`, `Rule/*.json`, starter decks, opponent and match configs).
-- Artwork and audio in `Content/` and `AppData/Character/`. All character images under `AppData/Character` (new and revised `.front`, `.side` and `.portrait` assets) must use a transparent PNG background; verify the alpha channel before saving.
+- The saved-deck format (`PlayerData/Decks/BiollanteSinglePlayer.eotsdeck` beside the game, or beside the `.app` on macOS; older builds used `AlphaSinglePlayer.eotsdeck` or `AlphaSinglePlayer.json`, in `PlayerData/Decks/` or `%LocalAppData%/EchoesOfTheShardveil/Decks/`, and are copied to the new name once; saved cards naming the old `Alpha` set are read as `Biollante`), since changes can break existing saves.
+- Card, balance and rules data (`Biollante.eotsset`, `Rule/*.eotsr`, starter decks, opponent and match configs).
+- Artwork and audio in `Content/` and `AppData/Character/`. All character images under `AppData/Character` (new and revised `.eotscf`, `.eotscs` and `.eotscp` assets) must use a transparent PNG background; verify the alpha channel before saving.
 - `AppData/Import`, `Export` and `Database` folders (gitignored, possibly sensitive). Never commit them.
 - Version numbers, the license, `.csproj`, `Directory.Build.props`, `global.json` and publish settings.
 
@@ -57,6 +59,7 @@ Read this master file first, then the relevant specialist before acting. Special
 | Write tests, diagnose failures, debug | [/.github/agents/AGENT-Dotnet-CSharp-TestsAndDebugging.md](.github/agents/AGENT-Dotnet-CSharp-TestsAndDebugging.md) |
 | Whitespace, formatting and style-only work | [/.github/agents/AGENT-Dotnet-CSharp-CodeFormatting.md](.github/agents/AGENT-Dotnet-CSharp-CodeFormatting.md) |
 | Add or update C# XML comments | [/.github/agents/AGENT-Dotnet-CSharp-XmlDocumentation.md](.github/agents/AGENT-Dotnet-CSharp-XmlDocumentation.md) |
+| Worldbuilding, game bible, character lore, in-world timelines, canon | [AGENT-EotS-Worldbuilding.md](.github/agents/AGENT-EotS-Worldbuilding.md) |
 | Technical guides, manuals, non-root READMEs, operational docs | [/.github/agents/AGENT-Dotnet-CSharp-TechnicalDocumentationAndManuals.md](.github/agents/AGENT-Dotnet-CSharp-TechnicalDocumentationAndManuals.md) |
 | Create, review or update the repository-root README.md | [/.github/agents/Agent-Repository-Readme.md](.github/agents/Agent-Repository-Readme.md) |
 | Project structure and runtime diagrams | [/.github/agents/AGENT-Dotnet-CSharp-ProjectFlowcharts.md](.github/agents/AGENT-Dotnet-CSharp-ProjectFlowcharts.md) |
@@ -64,11 +67,11 @@ Read this master file first, then the relevant specialist before acting. Special
 
 For significant implementation work: plan → code → test → document as needed. Formatting is a separate pass when needed; janitorial work is not an automatic part of every task. Review-only requests never authorize edits. For pasted code edits, return the entire supplied file or the exact supplied selection, preserving its boundaries; if no edits are necessary, say so rather than repeating unchanged code. If a linked file cannot be read, disclose that limitation and work within the clearly authorized scope or request the file.
 
-The root README specialist owns only the repository-root `README.md`; use the Technical Documentation and Manuals specialist for all other documentation. For root README work, apply its shared writing standards as referenced, without expanding the edit scope.
+The root README specialist owns only the repository-root `README.md`; use the Worldbuilding specialist for lore and the Technical Documentation and Manuals specialist for other documentation. For root README work, apply its shared writing standards as referenced, without expanding the edit scope.
 
 ## MonoGame framework routing
 
-For projects using MonoGame, load the relevant general specialist for the task and [Agent-MonoGame-Core.md](.github/agents/Agent-MonoGame-Core.md) for framework-wide context. Load only the additional MonoGame modules needed for the requested work. MonoGame modules supply framework-specific rules within the selected general specialist’s scope. When multiple modules are loaded, apply each rule from its owning module; do not repeat discovery or verification solely because another module is active.
+For tasks that involve MonoGame, load the relevant general specialist for the task and [Agent-MonoGame-Core.md](.github/agents/Agent-MonoGame-Core.md) for framework-wide context. Load only the additional MonoGame modules needed for the requested work. MonoGame modules supply framework-specific rules within the selected general specialist’s scope. When multiple modules are loaded, apply each rule from its owning module; do not repeat discovery or verification solely because another module is active.
 
 | MonoGame concern | Specialist |
 | --- | --- |

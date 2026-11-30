@@ -11,7 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- The desktop reference also copies the shipped AppData beside the tests. -->
+    <!-- Core copies the shipped rules data beside the tests, and the desktop reference copies the app's own AppData. -->
     <ProjectReference Include="..\EchoesOfTheShardveil.Core\EchoesOfTheShardveil.Core.csproj" />
     <ProjectReference Include="..\EchoesOfTheShardveil.Desktop\EchoesOfTheShardveil.Desktop.csproj" />
   </ItemGroup>

@@ -1,0 +1,6 @@
+{
+  "set": "Rat",
+  "cards": [
+    { "id": "rat", "copies": 40 }
+  ]
+}

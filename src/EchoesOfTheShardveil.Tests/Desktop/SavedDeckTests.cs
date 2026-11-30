@@ -1,5 +1,5 @@
-// 261128_code
-// 261128_documentation
+// 261129_code
+// 261129_documentation
 
 using EchoesOfTheShardveil.Core;
 using EchoesOfTheShardveil.Desktop;
@@ -15,7 +15,7 @@ public sealed class SavedDeckTests
     {
         using var folder = new TemporaryFolder();
 
-        var saved = new SavedDeck(Path.Combine(folder.Root, "Decks", "deck.json"));
+        var saved = new SavedDeck(Path.Combine(folder.Root, "Decks", "deck.eotsdeck"));
 
         Assert.False(saved.UsedStarterFallback);
         Assert.Equal(StarterDecks.Create(), saved.ActiveDeck);
@@ -29,13 +29,13 @@ public sealed class SavedDeckTests
     [InlineData("""{ "cards": null }""")]
     [InlineData("""{ "cards": [] }""")]
     [InlineData("""{ "cards": [ null ] }""")]
-    [InlineData("""{ "cards": [ { "set": "Alpha", "id": "no-such-card", "copies": 1 } ] }""")]
-    [InlineData("""{ "cards": [ { "set": "Alpha", "id": "ember-pup", "copies": 99 } ] }""")]
+    [InlineData("""{ "cards": [ { "set": "Biollante", "id": "no-such-card", "copies": 1 } ] }""")]
+    [InlineData("""{ "cards": [ { "set": "Biollante", "id": "ember-pup", "copies": 99 } ] }""")]
     public void BadSaveFallsBackToTheStarter(string content)
     {
         using var folder = new TemporaryFolder();
 
-        var saved = new SavedDeck(folder.Write("deck.json", content));
+        var saved = new SavedDeck(folder.Write("deck.eotsdeck", content));
 
         Assert.True(saved.UsedStarterFallback);
         Assert.Equal(StarterDecks.Create(), saved.ActiveDeck);
@@ -46,7 +46,7 @@ public sealed class SavedDeckTests
     public void AppliedDeckRoundTrips()
     {
         using var folder = new TemporaryFolder();
-        var path = folder.Write("deck.json", "not json");
+        var path = folder.Write("deck.eotsdeck", "not json");
         var saved = new SavedDeck(path);
 
         Assert.True(saved.TryApply(Entries(StarterDecks.Create().Reverse())));
@@ -64,13 +64,29 @@ public sealed class SavedDeckTests
     public void IllegalDraftIsNotSaved()
     {
         using var folder = new TemporaryFolder();
-        var path = Path.Combine(folder.Root, "deck.json");
+        var path = Path.Combine(folder.Root, "deck.eotsdeck");
         var saved = new SavedDeck(path);
 
         Assert.False(saved.TryApply(Entries(StarterDecks.Create().Skip(1))));
 
         Assert.False(File.Exists(path));
         Assert.Equal(StarterDecks.Create(), saved.ActiveDeck);
+    }
+
+    /// <summary>A deck saved before the rename, which names the set "Alpha", still loads as the Biollante set.</summary>
+    [Fact]
+    public void DeckSavedWithThePreviousSetNameStillLoads()
+    {
+        using var folder = new TemporaryFolder();
+        var cards = Entries(StarterDecks.Create())
+            .Select(entry => $$"""{ "set": "Alpha", "id": "{{entry.Card.Id}}", "copies": {{entry.Copies}} }""");
+        var path = folder.Write("deck.eotsdeck", $$"""{ "cards": [ {{string.Join(", ", cards)}} ] }""");
+
+        var saved = new SavedDeck(path);
+
+        Assert.False(saved.UsedStarterFallback);
+        Assert.Equal(StarterDecks.Create().Count, saved.ActiveDeck.Count);
+        Assert.Equal(StarterDecks.Create().OrderBy(card => card.Id), saved.ActiveDeck.OrderBy(card => card.Id));
     }
 
     /// <summary>Groups a deck into the entries the deckbuilder saves.</summary>

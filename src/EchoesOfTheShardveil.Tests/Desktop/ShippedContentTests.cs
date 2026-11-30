@@ -1,5 +1,5 @@
-// 261128_code
-// 261128_documentation
+// 261129_code
+// 261129_documentation
 
 using System.Numerics;
 using EchoesOfTheShardveil.Core;
@@ -22,6 +22,27 @@ public sealed class ShippedContentTests
         Assert.True(OpponentProfile.Current.CardsToKeepWhenFeeding >= 0);
     }
 
+    /// <summary>The opponent's character folder supplies a name, a portrait and the deck the profile names.</summary>
+    [Fact]
+    public void OpponentCharacterFilesExist()
+    {
+        Assert.False(string.IsNullOrWhiteSpace(MatchOpponent.LoadLeader().Name));
+        Assert.True(File.Exists(AppDataJson.ResolveReference(MatchOpponent.Portrait)));
+        Assert.True(File.Exists(AppDataJson.ResolveReference(MatchOpponent.Deck)));
+    }
+
+    /// <summary>Each side's playmat comes from its character file, as an embedded image or a file in AppData.</summary>
+    [Fact]
+    public void CharactersSupplyTheirPlaymats()
+    {
+        foreach (var playmat in new[] { MatchSetup.Current.Player.Playmat, MatchOpponent.Playmat })
+        {
+            Assert.False(string.IsNullOrWhiteSpace(playmat));
+            Assert.True(playmat.StartsWith("embedded:", StringComparison.Ordinal) ||
+                File.Exists(AppDataJson.ResolveReference(playmat)), playmat);
+        }
+    }
+
     /// <summary>Both starter decks have the format's size and respect the copy limit.</summary>
     /// <param name="opponent">Whether to check the opponent's deck.</param>
     [Theory]
@@ -42,7 +63,7 @@ public sealed class ShippedContentTests
     {
         CardRulesText.LoadCatalogs();
 
-        Assert.All(CardSet.Load("Alpha").Values, card =>
+        Assert.All(CardSet.Load("Biollante").Values, card =>
         {
             var rules = CardRulesText.Describe(card).ToArray();
             var summary = CardRulesText.Summarize(card);

@@ -11,7 +11,11 @@ internal sealed class CardGame : Game
 {
     private readonly GraphicsDeviceManager graphics;
     private readonly GameAudio audio = new();
-    private readonly Lazy<SavedDeck> savedDeck = new(() => new SavedDeck(SavedDeck.DefaultPath));
+    private readonly Lazy<SavedDeck> savedDeck = new(() =>
+    {
+        var playerData = PlayerDataLocation.Resolve();
+        return new SavedDeck(PlayerDataLocation.DeckPath(playerData.Path), playerData.Notice);
+    });
     private GameServices? services;
     private DesktopDrawable? drawable;
     private QuitWatcher? quitWatcher;
